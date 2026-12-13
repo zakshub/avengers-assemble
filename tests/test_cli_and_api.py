@@ -76,6 +76,20 @@ def test_local_http_control_plane_auth_and_kill_switch(tmp_path: Path) -> None:
     try:
         base = f"http://127.0.0.1:{port}"
 
+        # Static Control Center Web UI assets serve cleanly with strict CSP headers
+        for asset_path, expected_substr in (
+            ("/", "Avengers Assemble"),
+            ("/app.css", "--cobalt"),
+            ("/app.js", "X-Owner-Token"),
+        ):
+            with urllib.request.urlopen(f"{base}{asset_path}", timeout=5) as resp:
+                text = resp.read().decode("utf-8")
+                assert expected_substr in text
+                assert "default-src 'self'" in resp.headers.get("Content-Security-Policy", "")
+                assert resp.headers.get("X-Content-Type-Options") == "nosniff"
+                # Zero hardcoded secrets/tokens in HTML/JS
+                assert token not in text
+
         # Unauthenticated /health works without leaking secrets
         with urllib.request.urlopen(f"{base}/health", timeout=5) as resp:
             health = json.loads(resp.read().decode("utf-8"))
@@ -94,15 +108,47 @@ def test_local_http_control_plane_auth_and_kill_switch(tmp_path: Path) -> None:
             urllib.request.urlopen(req_forged, timeout=5)
         assert exc_forged.value.code == 401
 
-        # Authenticated summary succeeds
+        # Authenticated contracts & audit verify endpoints succeed
+        req_ctr = urllib.request.Request(
+            f"{base}/api/v1/contracts", headers={"X-Owner-Token": token}
+        )
+        with urllib.request.urlopen(req_ctr, timeout=5) as resp:
+            ctr_body = json.loads(resp.read().decode("utf-8"))
+        assert len(ctr_body["contracts"]) == 4
+
+        req_ver = urllib.request.Request(
+            f"{base}/api/v1/audit/verify", headers={"X-Owner-Token": token}
+        )
+        with urllib.request.urlopen(req_ver, timeout=5) as resp:
+            ver_body = json.loads(resp.read().decode("utf-8"))
+        assert ver_body["valid"] is True
+
+        # Authenticated summary succeeds with enriched evidence, ledger & audit data
         req_ok = urllib.request.Request(
             f"{base}/api/v1/workspaces/{ws_id}/summary", headers={"X-Owner-Token": token}
         )
         with urllib.request.urlopen(req_ok, timeout=5) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         assert body["task_count"] == 3
+        assert len(body["evidence"]) == 3
         assert body["actual_cost_micros"] == 0
         assert body["virtual_trial_balance"] == 0
+
+        # Run a controlled demo workspace via POST API
+        req_demo = urllib.request.Request(
+            f"{base}/api/v1/workspaces/run-demo",
+            data=b"{}",
+            headers={"X-Owner-Token": token, "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_demo, timeout=15) as resp:
+            demo_res = json.loads(resp.read().decode("utf-8"))
+        assert demo_res["fact_check_verdict"] == "pass"
+        assert demo_res["actual_cost_micros"] == 0
+
+        # Favicon returns 204 without generating spurious 401 audit entries
+        with urllib.request.urlopen(f"{base}/favicon.ico", timeout=5) as resp:
+            assert resp.status == 204
 
         # Owner emergency stop via HTTP API
         req_stop = urllib.request.Request(
@@ -114,6 +160,15 @@ def test_local_http_control_plane_auth_and_kill_switch(tmp_path: Path) -> None:
         with urllib.request.urlopen(req_stop, timeout=5) as resp:
             stopped = json.loads(resp.read().decode("utf-8"))
         assert stopped["execution_state"] == "stopped"
+
+        # Regression: Human owner can still inspect summary & evidence during incident stop
+        req_after_stop = urllib.request.Request(
+            f"{base}/api/v1/workspaces/{ws_id}/summary", headers={"X-Owner-Token": token}
+        )
+        with urllib.request.urlopen(req_after_stop, timeout=5) as resp:
+            after_body = json.loads(resp.read().decode("utf-8"))
+        assert after_body["workspace"]["execution_state"] == "stopped"
+        assert len(after_body["evidence"]) == 3
     finally:
         server.shutdown()
         server.server_close()

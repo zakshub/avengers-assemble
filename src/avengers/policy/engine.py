@@ -225,7 +225,15 @@ class PolicyEngine:
                 event_type="security.access.denied",
             )
 
-        if ws.execution_state != ExecutionState.ACTIVE and action not in _EMERGENCY_CONTROL_ACTIONS:
+        owner_incident_read = actor.actor_type == ActorType.HUMAN_OWNER and action in {
+            "workspace.read",
+            "evidence.read",
+        }
+        if (
+            ws.execution_state != ExecutionState.ACTIVE
+            and action not in _EMERGENCY_CONTROL_ACTIONS
+            and not owner_incident_read
+        ):
             return self._deny(
                 actor=actor,
                 workspace_id=workspace_id,
