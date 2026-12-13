@@ -10,6 +10,7 @@ from typing import Any
 
 from avengers.api.server import create_control_plane_server
 from avengers.app import AvengersPlatform
+from avengers.evaluation.benchmark import run_multi_workspace_evaluation
 from avengers.workflows import run_controlled_marvel_workflow
 
 
@@ -34,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser(
         "run-demo",
         help="Run a controlled synthetic/deterministic Marvel research workflow ($0.00 spend)",
+    )
+    sub.add_parser(
+        "eval-suite",
+        help="Run N=5 multi-workspace evaluation across Marvel and B2B SaaS workspaces ($0.00)",
     )
     sub.add_parser("audit-verify", help="Verify SHA-256 hash chain across all audit_events")
 
@@ -99,6 +104,11 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "run-demo":
             result = run_controlled_marvel_workflow(platform, owner)
+            _emit(result)
+            return 0
+
+        if args.command == "eval-suite":
+            result = run_multi_workspace_evaluation(platform, owner)
             _emit(result)
             return 0
 

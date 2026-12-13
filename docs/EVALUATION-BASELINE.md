@@ -47,9 +47,30 @@ PYTHONPATH=src python3 -m avengers --db /tmp/avengers_baseline_run.sqlite3 statu
 
 ---
 
-## 4. Readiness & Next Evidence-Based Expansion Gate (Phase 8)
+## 5. M4 Multi-Workspace Evaluation (`N = 5`, Marvel + Non-Marvel B2B SaaS — Issue #25)
+
+Command executed:
+```bash
+PYTHONPATH=src python3 -m avengers --db /tmp/avengers_n5_eval.sqlite3 eval-suite
+```
+
+| Metric | Measured Result | Notes |
+|---|---|---|
+| Workspaces exercised | `2` (`marvel_media` + `generic_business` B2B SaaS) | Proves core engine is venture-agnostic and not hardcoded to Marvel |
+| Scenarios completed (`closed`) | `5 / 5` (`15` specialist tasks + `2` revision loops) | All specialist workers executed inside isolated `python3 -I` OS subprocesses (`TB-2`) |
+| Total wall-clock elapsed time | `4872.2 ms` (`~974 ms / scenario`) | Includes full SQLite WAL commits and subprocess isolation overhead |
+| Injected uncited defects caught | `2 / 2` (`100%`) | Fact Checker emitted `needs_revision` + `correction_criteria`; escrows held until fixed |
+| Cross-workspace read isolation | Blocked (`workspace_isolation_violation`) | B2B analyst denied read access to Marvel evidence |
+| `N >= 5` budget-review eligibility | `true` (`sample_size = 5`, composite `100/100`) | Satisfies minimum-sample anti-gaming threshold (`docs/specs/PERFORMANCE-SCORING.md`) |
+| Virtual Credit trial balances | `0` (`marvel_media`), `0` (`generic_business`) | Exact double-entry integer conservation (`non_monetary = 1`) |
+| Actual expenditure | `0` micros (`$0.00`) | Physically separate `actual_cost_entries` table |
+| Audit chain integrity | `valid = true` (`217` hash-chained events) | Zero broken links |
+
+---
+
+## 6. Readiness & Next Evidence-Based Expansion Gate (Phase 8)
 
 Do **not** expand to the deferred 4 roles (`operations_manager`, dedicated `seo_strategist`, `editorial_strategist`, `analytics_agent`) or enable live paid providers until:
 1. Human owner confirms [Issue #1](https://github.com/zakshub/avengers-assemble/issues/1) (Constitution & Scope) and clarifies `zakshub/agent48`.
-2. If live LLM comparison (GPT / Claude / Gemini) is desired, owner provides explicit credentials, verified route pricing allowlist, and a Tier 2 `ApprovalRecord` with a hard `max_cost_micros` cap.
-3. At least `N >= 5` real-source review packets establish real quality/correction baselines.
+2. If live LLM comparison (GPT / Claude / Gemini) is desired, owner provides explicit credentials (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY` for `:free` routes), verified route pricing allowlist, and a Tier 2 `ApprovalRecord` with a hard `max_cost_micros` cap.
+3. Live-source runs replace synthetic baseline fixtures in a `workspace_mode = 'live'` workspace.

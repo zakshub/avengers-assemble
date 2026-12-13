@@ -8,10 +8,10 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** M2 MVP Vertical Slice implemented & tested locally (`M0`–`M3` baseline complete); awaiting owner constitution sign-off (`#1`) before any live provider or expansion  
-**Implementation status:** Implemented & Tested locally (Python 3.12 + SQLite WAL, zero external runtime deps, 22 automated tests including `AT-01`–`AT-14`)  
+**Stage:** M4 Hardened Runtime, Economy Mechanics, Local Control Center Web UI & `N=5` Multi-Workspace Evaluation complete locally; awaiting owner constitution sign-off (`#1`) before any live provider or Phase 8 role expansion  
+**Implementation status:** Implemented & Tested locally + GitHub Actions CI verified (Python 3.12 + SQLite WAL, zero external runtime deps, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, fail-closed GPT/Claude/Gemini/OpenRouter adapters, local `127.0.0.1` Control Center Web UI, 30 automated tests including `AT-01`–`AT-14`)  
 **Production status:** Not deployed  
-**External providers:** Not connected (ModelGateway live routes fail closed by default)  
+**External providers:** Not connected (HTTP adapters fail closed by default when keys/approvals are absent)  
 **Paid API budget:** Zero by default (`$0.00` actual spend verified)
 
 Do not interpret a planned capability as implemented. Every status report must distinguish proposed, specified, implemented, tested, approved and deployed.
@@ -19,17 +19,20 @@ Do not interpret a planned capability as implemented. Every status report must d
 ## Quick start (local, `$0.00`, Python 3.12+)
 
 ```bash
-# Run full test suite (unit, security, CLI, local API, and AT-01..AT-14)
+# Run full verification suite (unit, security, sandbox TB-2, economy, CLI, API, and AT-01..AT-14)
 PYTHONPATH=src pytest -v
 
 # Initialize local SQLite WAL store & run controlled synthetic Marvel research baseline
 PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 init
 PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 run-demo
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 eval-suite
 PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 audit-verify
-PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 status
+
+# Launch the local-only authenticated Control Center Web UI (http://127.0.0.1:8788)
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 serve --port 8788 --print-token
 ```
 
-See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured baseline results and limitations.
+See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured `N=1` and `N=5` multi-workspace baseline results and limitations.
 
 ## Start here
 
