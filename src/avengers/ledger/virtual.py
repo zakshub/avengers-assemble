@@ -240,6 +240,42 @@ class VirtualLedgerService:
             ],
         )
 
+    def release_collaboration_bounty(
+        self,
+        *,
+        actor: Actor,
+        workspace_id: str,
+        task_id: str,
+        shares: dict[str, int],
+        approval_id: str,
+        idempotency_key: str,
+    ) -> str:
+        """Split an escrowed bounty across >=2 agents with exact integer conservation."""
+        if len(shares) < 2:
+            raise ValidationError("Collaboration split requires at least 2 distinct agent roles")
+        total = 0
+        postings: list[LedgerPostingInput] = []
+        roles: list[str] = []
+        for role_id, credits in sorted(shares.items()):
+            amt = require_strict_int(credits, f"shares[{role_id}]")
+            if amt <= 0:
+                raise ValidationError(f"Collaboration share for '{role_id}' must be positive")
+            total += amt
+            roles.append(role_id)
+            postings.append(LedgerPostingInput(f"agent:{role_id}", amt))
+        self.ensure_workspace_accounts(workspace_id, extra_agent_roles=roles)
+        postings.insert(0, LedgerPostingInput("task_escrow", -total))
+        return self._post_journal(
+            workspace_id=workspace_id,
+            idempotency_key=idempotency_key,
+            tx_type="collaboration_split",
+            actor=actor,
+            task_id=task_id,
+            approval_id=approval_id,
+            memo=f"Release collaborative virtual bounty for task {task_id} across {roles}",
+            postings=postings,
+        )
+
     def charge_operating_cost(
         self,
         *,
