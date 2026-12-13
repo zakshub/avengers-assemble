@@ -27,6 +27,7 @@ Do not interpret a planned capability as implemented. Every status report must d
 7. [Repository Reuse Policy](docs/REPOSITORY-REUSE.md)
 8. [Roadmap](docs/ROADMAP.md)
 9. [Antigravity Handoff](docs/ANTIGRAVITY-HANDOFF.md)
+10. [Antigravity Start Prompt](docs/ANTIGRAVITY-START-PROMPT.md)
 
 ## Core principles
 
