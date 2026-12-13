@@ -8,13 +8,13 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** Project foundation and discovery  
-**Implementation status:** Not started  
+**Stage:** Architecture & specifications complete (`M0`–`M1`); preparing MVP vertical slice (`M2`)  
+**Implementation status:** Specifications and ADRs specified; runtime implementation pending `M2` PRs  
 **Production status:** Not deployed  
 **External providers:** Not connected  
-**Paid API budget:** Zero by default
+**Paid API budget:** Zero by default (`$0.00`)
 
-Do not interpret a planned capability as implemented. Every status report must distinguish proposed, specified, implemented, tested and deployed.
+Do not interpret a planned capability as implemented. Every status report must distinguish proposed, specified, implemented, tested, approved and deployed.
 
 ## Start here
 
@@ -24,10 +24,12 @@ Do not interpret a planned capability as implemented. Every status report must d
 4. [Agent Economy](docs/AGENT-ECONOMY.md)
 5. [Governance and Safety](docs/GOVERNANCE.md)
 6. [Architecture Direction](docs/ARCHITECTURE.md)
-7. [Repository Reuse Policy](docs/REPOSITORY-REUSE.md)
-8. [Roadmap](docs/ROADMAP.md)
-9. [Antigravity Handoff](docs/ANTIGRAVITY-HANDOFF.md)
-10. [Antigravity Start Prompt](docs/ANTIGRAVITY-START-PROMPT.md)
+7. [Architecture Decision Records](docs/decisions/README.md)
+8. [Repository Reuse Policy & Audit](docs/REPOSITORY-REUSE.md)
+9. [Roadmap](docs/ROADMAP.md)
+10. [Technical Specifications](docs/specs/AGENT-CONTRACTS.md) (`AGENT-CONTRACTS`, `TASK-LIFECYCLE`, `VIRTUAL-LEDGER`, `PERFORMANCE-SCORING`, `PERMISSION-MATRIX`, `THREAT-MODEL`, `MVP-ACCEPTANCE-TESTS`)
+11. [Risk Register](docs/RISK_REGISTER.md) and [Execution Log](docs/EXECUTION-LOG.md)
+12. [Antigravity Handoff](docs/ANTIGRAVITY-HANDOFF.md) and [Antigravity Start Prompt](docs/ANTIGRAVITY-START-PROMPT.md)
 
 ## Core principles
 
@@ -47,7 +49,9 @@ This repository is the source of truth for this product. Other Zakshub repositor
 
 ## Project management
 
-GitHub Issues are the actionable work records. The dedicated GitHub Projects V2 board is planned but still needs to be created and configured. Until then, issue status must not be represented as a configured board.
+- **Issues & Milestones:** GitHub Issues (`#1`–`#12`) organized into Milestones `M0`–`M3`.
+- **Dedicated Board (Configured & API-Verified):** [Avengers Assemble (GitHub Projects V2 #4)](https://github.com/users/zakshub/projects/4) — linked to `zakshub/avengers-assemble` with all 8 required fields, 5 views, and all 12 issues. *(Note: GitHub GraphQL API does not allow setting table `groupBy`/`sortBy`; apply 1-click Web UI saves on `Roadmap` → Group by `Phase` and `Backlog` → Sort by `Priority`.)*
+- **Portfolio Tracker (Intact):** [Zakshub Portfolio (#2)](https://github.com/users/zakshub/projects/2) remains the portfolio-level tracker.
 
 ## Definition of done
 
