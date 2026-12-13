@@ -82,3 +82,17 @@ Return:
 8. Recommended next task.
 
 Do not mark the project implementation ready until the architecture proposal and MVP acceptance criteria have been reviewed.
+
+---
+
+## Implementation Plan & Status Update (2026-12-13 — Issue #12)
+
+Under the owner's Autonomous Project Ownership and Execution Mandate, the M0/M1 onboarding, board setup, reuse audit, architecture decisions (`ADR-0001`–`ADR-0005`), and specifications (`docs/specs/`) have been completed and recorded in this repository.
+
+### Approved First Vertical Slice (`M2: MVP Vertical Slice`)
+- **Stack:** Python 3.12 Modular Monolith + SQLite 3 WAL (zero external runtime dependencies; `ADR-0001`).
+- **Agents (4-role subset):** `orchestrator`, `market_researcher`, `specialist_analyst`, `fact_checker` (`docs/specs/AGENT-CONTRACTS.md`).
+- **Governance & Economy:** External default-deny `PolicyEngine`, HMAC-signed owner session boundary, emergency `pause`/`stop` kill switch, double-entry integer Virtual Credit Ledger (`non_monetary = 1`), separate micro-USD Actual Cost Ledger (`$0.00` default cap), and SHA-256 hash-chained append-only audit trail.
+- **Verification Gate:** All 14 acceptance tests (`AT-01`–`AT-14` in `docs/specs/MVP-ACCEPTANCE-TESTS.md`) plus unit, security, evaluation anti-gaming, CLI, and local HTTP API tests executed via `pytest`, `ruff`, and `mypy`.
+- **Execution Log:** Tracked continuously in [docs/EXECUTION-LOG.md](EXECUTION-LOG.md).
+
