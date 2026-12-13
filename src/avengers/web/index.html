@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers Assemble — Governed Workforce Control Center</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">AA</div>
+      <div>
+        <h1>Avengers Assemble</h1>
+        <p class="subtitle">Governed Autonomous Workforce · Local Control Center (127.0.0.1)</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span id="healthBadge" class="badge badge-neutral">Checking health…</span>
+      <span id="chainBadge" class="badge badge-neutral">Audit Chain: —</span>
+      <span class="badge badge-cost">Actual Spend Cap: $0.00 Default</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authCard" class="card auth-card">
+      <div class="card-head">
+        <h2>Owner Session Authentication</h2>
+        <span class="badge badge-warn">Trust Boundary TB-1</span>
+      </div>
+      <p class="muted">
+        All state inspection and emergency controls require your ephemeral HMAC-signed
+        <code>X-Owner-Token</code> issued at control-plane startup. Tokens stay in browser
+        <code>sessionStorage</code> only and are never exposed to agent subprocesses.
+      </p>
+      <form id="authForm" class="auth-form">
+        <label for="tokenInput" class="sr-only">Owner Session Token</label>
+        <input
+          id="tokenInput"
+          type="password"
+          placeholder="Paste X-Owner-Token from local server startup…"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Unlock Control Plane</button>
+        <button type="button" id="logoutBtn" class="btn btn-ghost hidden">Lock Session</button>
+      </form>
+      <div id="authError" class="alert alert-danger hidden" role="alert"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <label for="workspaceSelect" class="field-label">Business Workspace</label>
+          <select id="workspaceSelect" class="select"></select>
+          <button type="button" id="refreshBtn" class="btn btn-ghost">Refresh</button>
+          <button type="button" id="runDemoBtn" class="btn btn-secondary">
+            Run Controlled Marvel Baseline ($0.00)
+          </button>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" id="pauseBtn" class="btn btn-warn">Pause</button>
+          <button type="button" id="stopBtn" class="btn btn-danger">Emergency Stop</button>
+          <button type="button" id="resumeBtn" class="btn btn-success">Resume</button>
+        </div>
+      </div>
+
+      <div id="bannerNotice" class="alert hidden" role="status"></div>
+
+      <section class="kpi-grid" aria-label="Workspace Summary Metrics">
+        <article class="card kpi-card">
+          <div class="kpi-label">Execution State</div>
+          <div id="kpiState" class="kpi-value">—</div>
+          <div id="kpiProfile" class="kpi-meta">—</div>
+        </article>
+        <article class="card kpi-card kpi-virtual">
+          <div class="kpi-label">Virtual Budget Available <span class="pill-nonmonetary">NON-MONETARY</span></div>
+          <div id="kpiVirtualBudget" class="kpi-value mono">—</div>
+          <div id="kpiTrialBalance" class="kpi-meta mono">Trial balance: —</div>
+        </article>
+        <article class="card kpi-card kpi-actual">
+          <div class="kpi-label">Actual Expenditure <span class="pill-usd">REAL USD</span></div>
+          <div id="kpiActualUsd" class="kpi-value mono">$0.00</div>
+          <div id="kpiActualMicros" class="kpi-meta mono">0 micro-USD · Live providers disconnected</div>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-label">Tasks &amp; Audit Integrity</div>
+          <div id="kpiTasks" class="kpi-value mono">0</div>
+          <div id="kpiAuditCount" class="kpi-meta mono">0 hash-chained events</div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Control Center Sections">
+        <button type="button" class="tab active" data-tab="tasks">Tasks &amp; Lifecycle</button>
+        <button type="button" class="tab" data-tab="ledgers">Dual Ledgers</button>
+        <button type="button" class="tab" data-tab="evidence">Evidence &amp; Canon</button>
+        <button type="button" class="tab" data-tab="contracts">Contracts &amp; Scores</button>
+        <button type="button" class="tab" data-tab="audit">Audit Chain</button>
+      </nav>
+
+      <section id="tab-tasks" class="card tab-panel">
+        <div class="card-head">
+          <h3>Bounded Task Lifecycle</h3>
+          <span class="muted">Separation of duties enforced (<code>reviewer != owner</code>)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Type</th>
+                <th>Owner Role</th>
+                <th>Reviewer</th>
+                <th>State</th>
+                <th>Bounty (cr)</th>
+                <th>Attempts / Revs</th>
+              </tr>
+            </thead>
+            <tbody id="tasksBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-ledgers" class="card tab-panel hidden">
+        <div class="ledger-split">
+          <div>
+            <div class="card-head">
+              <h3>Virtual Credit Ledger</h3>
+              <span class="pill-nonmonetary">NON-MONETARY · SIMULATION ONLY</span>
+            </div>
+            <p class="muted">Double-entry integer accounting. Credits have zero cash value.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Account</th><th class="num">Balance (Credits)</th></tr>
+                </thead>
+                <tbody id="virtualLedgerBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="card-head">
+              <h3>Actual Cost Ledger</h3>
+              <span class="pill-usd">SEPARATE REAL EXPENDITURE</span>
+            </div>
+            <p class="muted">Physically separated micro-USD log. Never mixed with virtual credits.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Provider / Model</th><th>Mode</th><th class="num">Cost (micro-USD)</th></tr>
+                </thead>
+                <tbody id="actualCostBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-evidence" class="card tab-panel hidden">
+        <div class="card-head">
+          <h3>Evidence &amp; Provenance Store</h3>
+          <span class="muted">3-stage governance: draft → verified → human-promoted</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source / Excerpt</th>
+                <th>Origin Group</th>
+                <th>Canon / Class</th>
+                <th>Rights</th>
+                <th>Review Status</th>
+                <th>SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-contracts" class="card tab-panel hidden">
+        <div class="ledger-split">
+          <div>
+            <div class="card-head">
+              <h3>Active Agent Contracts</h3>
+              <span class="muted">Least-privilege, versioned &amp; rollback-capable</span>
+            </div>
+            <div id="contractsList" class="stack"></div>
+          </div>
+          <div>
+            <div class="card-head">
+              <h3>Role Reputation Scorecards (<code>rubric_v1</code>)</h3>
+              <span class="muted">Separate from currency · N &gt;= 5 gate before budget shifts</span>
+            </div>
+            <div id="evaluationsList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-audit" class="card tab-panel hidden">
+        <div class="card-head">
+          <h3>Immutable Hash-Chained Audit Trail</h3>
+          <button type="button" id="verifyChainBtn" class="btn btn-secondary">
+            Verify SHA-256 Hash Chain
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Seq</th>
+                <th>UTC Timestamp</th>
+                <th>Actor</th>
+                <th>Event Type</th>
+                <th>Hash Prefix</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

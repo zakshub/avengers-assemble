@@ -46,8 +46,13 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--workspace", required=True)
         p.add_argument("--reason", required=True)
 
-    srv = sub.add_parser("serve", help="Run local 127.0.0.1 Control Plane HTTP API")
+    srv = sub.add_parser("serve", help="Run local 127.0.0.1 Control Center Web UI & HTTP API")
     srv.add_argument("--port", type=int, default=8788)
+    srv.add_argument(
+        "--print-token",
+        action="store_true",
+        help="Print ephemeral X-Owner-Token to stderr for local interactive sign-in",
+    )
 
     args = parser.parse_args(argv)
     platform = AvengersPlatform(Path(args.db))
@@ -137,10 +142,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "serve":
             server = create_control_plane_server(platform, host="127.0.0.1", port=args.port)
             print(
-                f"Avengers Assemble Control Plane listening on http://127.0.0.1:{args.port} "
+                f"Avengers Assemble Control Center listening on http://127.0.0.1:{args.port} "
                 "(owner auth required on /api/v1/*)",
                 file=sys.stderr,
             )
+            if args.print_token:
+                print(f"Ephemeral X-Owner-Token: {owner.owner_session_token}", file=sys.stderr)
             try:
                 server.serve_forever()
             except KeyboardInterrupt:
