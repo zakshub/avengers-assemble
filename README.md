@@ -8,13 +8,28 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** Architecture & specifications complete (`M0`–`M1`); preparing MVP vertical slice (`M2`)  
-**Implementation status:** Specifications and ADRs specified; runtime implementation pending `M2` PRs  
+**Stage:** M2 MVP Vertical Slice implemented & tested locally (`M0`–`M3` baseline complete); awaiting owner constitution sign-off (`#1`) before any live provider or expansion  
+**Implementation status:** Implemented & Tested locally (Python 3.12 + SQLite WAL, zero external runtime deps, 22 automated tests including `AT-01`–`AT-14`)  
 **Production status:** Not deployed  
-**External providers:** Not connected  
-**Paid API budget:** Zero by default (`$0.00`)
+**External providers:** Not connected (ModelGateway live routes fail closed by default)  
+**Paid API budget:** Zero by default (`$0.00` actual spend verified)
 
 Do not interpret a planned capability as implemented. Every status report must distinguish proposed, specified, implemented, tested, approved and deployed.
+
+## Quick start (local, `$0.00`, Python 3.12+)
+
+```bash
+# Run full test suite (unit, security, CLI, local API, and AT-01..AT-14)
+PYTHONPATH=src pytest -v
+
+# Initialize local SQLite WAL store & run controlled synthetic Marvel research baseline
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 init
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 run-demo
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 audit-verify
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 status
+```
+
+See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured baseline results and limitations.
 
 ## Start here
 

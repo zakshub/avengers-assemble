@@ -16,9 +16,16 @@
      - Verified [Zakshub Portfolio #2](https://github.com/users/zakshub/projects/2) untouched (21 items).
      - Created Milestones `#1`–`#4` (`M0`–`M3`) and 15 Project OS labels; tagged all 12 issues.
   3. **Zakshub Repository Reuse Audit (`specified`):** Read-only inspection of `project-os`, `seo`, `designer` (protected), `studio` (protected), `myxmen`, `taxbot`, `zis`, `zaxterlab`, `zedcu`, `zist`, `mizan`, `khoj`. Documented exact `HTTP 403` blocker on `zakshub/agent48` in `docs/REPOSITORY-REUSE.md`.
-  4. **Architecture & Specifications (`specified`):** Authored `ADR-0001`–`ADR-0005`, `docs/specs/AGENT-CONTRACTS.md` (`#2`), `TASK-LIFECYCLE.md` (`#3`), `VIRTUAL-LEDGER.md` (`#4`), `PERFORMANCE-SCORING.md` (`#5`), `PERMISSION-MATRIX.md` (`#6`), `THREAT-MODEL.md` (`#7`), `MVP-ACCEPTANCE-TESTS.md` (`#10`), and `docs/RISK_REGISTER.md`.
+  4. **Architecture & Specifications (`specified`, PR #13 merged):** Authored `ADR-0001`–`ADR-0005`, `docs/specs/AGENT-CONTRACTS.md` (`#2`), `TASK-LIFECYCLE.md` (`#3`), `VIRTUAL-LEDGER.md` (`#4`), `PERFORMANCE-SCORING.md` (`#5`), `PERMISSION-MATRIX.md` (`#6`), `THREAT-MODEL.md` (`#7`), `MVP-ACCEPTANCE-TESTS.md` (`#10`), and `docs/RISK_REGISTER.md`.
+  5. **M2 Core Store, Audit, Control Plane, Policy & Dual Ledgers (`implemented & tested`, PR #18 merged, closes `#14`):** Zero-external-dependency Python 3.12 + SQLite WAL package (`src/avengers/`), immutability triggers, SHA-256 hash-chained `AuditLogger` with secret redaction, HMAC-signed `OwnerSessionManager` + `ControlPlane` kill switch, external default-deny `PolicyEngine`, exact-integer double-entry `VirtualLedgerService` (`non_monetary=1`), and separate micro-USD `ActualCostLedgerService`.
+  6. **M2 Orchestrator, Evidence, ModelGateway, 4 MVP Agents & Evaluation (`implemented & tested`, PR #19 merged, closes `#15`):** 12-state `OrchestratorService`, 3-stage `EvidenceStore` with Marvel canon & synthetic-in-live guards, provider-neutral `ModelGateway` with fail-closed `$0.00` spend guard and candidate comparison, versioned `ContractRegistry` with rollback, `IsolatedAgentRuntime` (4 roles, scrubbed env, prompt-injection detection), and anti-gaming `EvaluationEngine` (`rubric_v1`).
+  7. **M2 CLI, Local Authenticated HTTP Control Plane, CI & Full Acceptance Suite (`implemented & tested`, PR #20 merged, closes `#10` & `#16`):** `python3 -m avengers` CLI, `127.0.0.1` HMAC-protected HTTP Control Plane API, GitHub Actions CI (`.github/workflows/ci.yml`), and 22 passing tests including all 14 acceptance cases (`AT-01`–`AT-14`), `ruff` clean, `mypy --strict` clean (32 files).
+  8. **M3 Controlled Marvel Baseline Run (`tested`, Issue `#17`):** Measured `497.0 ms` init + `901.1 ms` 3-task workflow, `53` hash-verified audit events (`valid=true`), virtual trial balance `0`, actual spend `$0.00`. Recorded in `docs/EVALUATION-BASELINE.md`.
 - **Actual Spend:** `$0.00`.
-- **Next Execution Step:** Implement M2 MVP Vertical Slice (`src/avengers/`, migrations, full test suite `AT-01`–`AT-14`, local control-plane API/CLI, CI workflow, and controlled Marvel research run).
+- **Remaining Owner-Only Actions:**
+  - Confirm constitution & scope on Issue `#1` (`Owner: Human`, intentionally left open).
+  - Clarify `zakshub/agent48` visibility/retirement (`HTTP 403`).
+  - Save 1-minute Web UI view grouping/sorting on Project `#4` (`Roadmap` → Group by `Phase`, `Backlog` → Sort by `Priority`) to close Issue `#11`.
 
 ---
 
