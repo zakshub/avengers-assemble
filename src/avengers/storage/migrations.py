@@ -368,4 +368,42 @@ MIGRATIONS: list[tuple[int, str, str]] = [
         END;
         """,
     ),
+    (
+        2,
+        "0002_economy_bidding_and_competitions",
+        """
+        CREATE TABLE task_bids (
+            id TEXT PRIMARY KEY,
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+            task_id TEXT NOT NULL REFERENCES tasks(id),
+            bidder_role_id TEXT NOT NULL,
+            proposed_credits INTEGER NOT NULL CHECK (proposed_credits >= 0),
+            estimated_seconds INTEGER NOT NULL CHECK (estimated_seconds > 0),
+            expected_quality_notes TEXT NOT NULL,
+            risk_notes TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'submitted'
+                CHECK (status IN ('submitted', 'selected', 'rejected')),
+            selected_by TEXT,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_task_bids_task ON task_bids(workspace_id, task_id);
+
+        CREATE TABLE competition_runs (
+            id TEXT PRIMARY KEY,
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+            task_id TEXT NOT NULL REFERENCES tasks(id),
+            rubric_version TEXT NOT NULL,
+            candidates_json TEXT NOT NULL,
+            evaluations_json TEXT NOT NULL,
+            winner_candidate_id TEXT,
+            judge_role_id TEXT NOT NULL,
+            consensus_not_proof_verified INTEGER NOT NULL DEFAULT 1
+                CHECK (consensus_not_proof_verified = 1),
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_competition_runs_workspace ON competition_runs(workspace_id, task_id);
+        """,
+    ),
 ]

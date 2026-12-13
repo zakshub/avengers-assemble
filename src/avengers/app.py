@@ -8,6 +8,7 @@ from avengers.agents.contracts import ContractRegistry
 from avengers.agents.runtime import IsolatedAgentRuntime
 from avengers.audit.logger import AuditLogger
 from avengers.control_plane.auth import ControlPlane, OwnerSessionManager
+from avengers.economy.market import EconomyCompetitionService
 from avengers.evaluation.scorer import EvaluationEngine
 from avengers.evidence.store import EvidenceStore
 from avengers.gateway.router import ModelGateway
@@ -47,6 +48,15 @@ class AvengersPlatform:
         )
         self.runtime = IsolatedAgentRuntime(self.orchestrator, self.evidence, self.gateway)
         self.evaluation = EvaluationEngine(self.db, self.audit)
+        self.market = EconomyCompetitionService(
+            self.db,
+            self.audit,
+            self.control_plane,
+            self.policy,
+            self.contracts,
+            self.orchestrator,
+            self.evidence,
+        )
 
     def bootstrap_owner(self) -> Actor:
         """Issue an owner actor and ensure the 4 default MVP contracts are registered."""

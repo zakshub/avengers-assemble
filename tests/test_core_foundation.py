@@ -72,7 +72,7 @@ def core(tmp_path: Path):
 def test_sqlite_migrations_backup_and_audit_chain(core) -> None:
     db: Database = core["db"]
     audit: AuditLogger = core["audit"]
-    assert db.schema_version() == 1
+    assert db.schema_version() >= 2
     assert db.migrate() == []  # Idempotent
 
     # Secret redaction in audit payload
