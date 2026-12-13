@@ -140,9 +140,7 @@ class AuditLogger:
 
     def verify_chain(self) -> ChainVerificationResult:
         """Recompute and verify every link in the audit hash chain."""
-        rows = self.db.connection.execute(
-            "SELECT * FROM audit_events ORDER BY seq ASC;"
-        ).fetchall()
+        rows = self.db.connection.execute("SELECT * FROM audit_events ORDER BY seq ASC;").fetchall()
         expected_prev = GENESIS_HASH
         for row in rows:
             seq = int(row["seq"])

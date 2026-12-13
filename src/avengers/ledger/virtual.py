@@ -364,9 +364,7 @@ class VirtualLedgerService:
             total += amt
             normalized_postings.append({"account_code": p.account_code, "amount_credits": amt})
         if total != 0:
-            raise UnbalancedLedgerError(
-                f"Virtual ledger postings must sum to 0 (got {total})"
-            )
+            raise UnbalancedLedgerError(f"Virtual ledger postings must sum to 0 (got {total})")
 
         req_hash = sha256_canonical(
             {
