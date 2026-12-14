@@ -27,6 +27,14 @@ body {
   line-height: 1.45;
 }
 
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: #f1efe9;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 .mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
@@ -94,12 +102,12 @@ body {
 }
 
 .container {
-  max-width: 1240px;
-  margin: 20px auto 48px;
+  max-width: 1280px;
+  margin: 20px auto 56px;
   padding: 0 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .card {
@@ -107,6 +115,18 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
+}
+
+.composer-card {
+  border-left: 4px solid var(--ink);
+}
+
+.subpanel {
+  background: #faf9f6;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
 }
 
 .card-head {
@@ -127,7 +147,7 @@ body {
 .muted {
   color: var(--muted);
   font-size: 13px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .auth-form {
@@ -136,13 +156,60 @@ body {
   flex-wrap: wrap;
 }
 
-.auth-form input {
-  flex: 1 1 320px;
-  padding: 10px 12px;
+.auth-form input,
+.field input,
+.field select,
+.inline-form input {
+  padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.auth-form input {
+  flex: 1 1 320px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.reject-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  border-color: #fecaca;
+  background: var(--crimson-bg);
 }
 
 .toolbar {
@@ -171,12 +238,12 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 14px;
+  font-size: 13px;
   min-width: 240px;
 }
 
 .btn {
-  padding: 9px 14px;
+  padding: 8px 13px;
   border-radius: 8px;
   border: 1px solid var(--border);
   font-size: 13px;
@@ -184,7 +251,14 @@ body {
   cursor: pointer;
   background: var(--surface);
   color: var(--ink);
-  min-height: 38px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 5px 9px;
+  font-size: 12px;
+  min-height: 30px;
 }
 
 .btn:hover {
@@ -221,14 +295,27 @@ body {
   border-color: #a7f3d0;
 }
 
+.action-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+@media (max-width: 960px) {
+  .action-row {
+    flex-wrap: wrap;
+  }
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
 .badge-neutral {
@@ -330,7 +417,6 @@ body {
   display: flex;
   gap: 6px;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 0;
   overflow-x: auto;
 }
 
@@ -343,6 +429,7 @@ body {
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .tab.active {
@@ -423,4 +510,30 @@ th.num {
   background: var(--emerald-bg);
   color: var(--emerald);
   border-color: #a7f3d0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: min(980px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.modal-card td.mono,
+#auditBody td.mono {
+  white-space: nowrap;
 }

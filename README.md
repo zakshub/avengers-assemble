@@ -8,8 +8,8 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** M4 Hardened Runtime, Economy Mechanics, Local Control Center Web UI & `N=5` Multi-Workspace Evaluation complete locally; awaiting owner constitution sign-off (`#1`) before any live provider or Phase 8 role expansion  
-**Implementation status:** Implemented & Tested locally + GitHub Actions CI verified (Python 3.12 + SQLite WAL, zero external runtime deps, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, fail-closed GPT/Claude/Gemini/OpenRouter adapters, local `127.0.0.1` Control Center Web UI, 30 automated tests including `AT-01`–`AT-14`)  
+**Stage:** M5 Interactive Control Center Cockpit complete locally; awaiting owner constitution sign-off (`#1`) before any live provider connection or Phase 8 role expansion  
+**Implementation status:** Implemented & Tested locally + GitHub Actions CI verified (Python 3.12 + SQLite WAL, zero external runtime deps, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, fail-closed GPT/Claude/Gemini/OpenRouter adapters, interactive `127.0.0.1` Control Center Web UI verified in live browser E2E walkthrough, 31 automated tests including `AT-01`–`AT-14`)  
 **Production status:** Not deployed  
 **External providers:** Not connected (HTTP adapters fail closed by default when keys/approvals are absent)  
 **Paid API budget:** Zero by default (`$0.00` actual spend verified)
@@ -67,8 +67,8 @@ This repository is the source of truth for this product. Other Zakshub repositor
 
 ## Project management
 
-- **Issues & Milestones:** GitHub Issues (`#1`–`#12`) organized into Milestones `M0`–`M3`.
-- **Dedicated Board (Configured & API-Verified):** [Avengers Assemble (GitHub Projects V2 #4)](https://github.com/users/zakshub/projects/4) — linked to `zakshub/avengers-assemble` with all 8 required fields, 5 views, and all 12 issues. *(Note: GitHub GraphQL API does not allow setting table `groupBy`/`sortBy`; apply 1-click Web UI saves on `Roadmap` → Group by `Phase` and `Backlog` → Sort by `Priority`.)*
+- **Issues & Milestones:** GitHub Issues organized into Milestones `M0`–`M5` (`#1` human constitution sign-off and `#11` Projects V2 Web UI view grouping/sorting remain open for owner action).
+- **Dedicated Board (Configured & API-Verified):** [Avengers Assemble (GitHub Projects V2 #4)](https://github.com/users/zakshub/projects/4) — linked to `zakshub/avengers-assemble` with all 8 required fields, 5 views, and all tracked issues. *(Note: GitHub GraphQL API does not allow setting table `groupBy`/`sortBy`; apply 1-click Web UI saves on `Roadmap` → Group by `Phase` and `Backlog` → Sort by `Priority`.)*
 - **Portfolio Tracker (Intact):** [Zakshub Portfolio (#2)](https://github.com/users/zakshub/projects/2) remains the portfolio-level tracker.
 
 ## Definition of done

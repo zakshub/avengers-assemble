@@ -29,7 +29,7 @@
         <span class="badge badge-warn">Trust Boundary TB-1</span>
       </div>
       <p class="muted">
-        All state inspection and emergency controls require your ephemeral HMAC-signed
+        All state inspection, authoring, and emergency controls require your ephemeral HMAC-signed
         <code>X-Owner-Token</code> issued at control-plane startup. Tokens stay in browser
         <code>sessionStorage</code> only and are never exposed to agent subprocesses.
       </p>
@@ -54,8 +54,9 @@
           <label for="workspaceSelect" class="field-label">Business Workspace</label>
           <select id="workspaceSelect" class="select"></select>
           <button type="button" id="refreshBtn" class="btn btn-ghost">Refresh</button>
+          <button type="button" id="toggleNewWsBtn" class="btn btn-primary">+ New Workspace</button>
           <button type="button" id="runDemoBtn" class="btn btn-secondary">
-            Run Controlled Marvel Baseline ($0.00)
+            Run Marvel Baseline ($0.00)
           </button>
         </div>
         <div class="toolbar-right">
@@ -64,6 +65,44 @@
           <button type="button" id="resumeBtn" class="btn btn-success">Resume</button>
         </div>
       </div>
+
+      <section id="newWsPanel" class="card composer-card hidden">
+        <div class="card-head">
+          <h3>Create Business Workspace</h3>
+          <button type="button" id="closeNewWsBtn" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <form id="newWsForm" class="form-grid">
+          <label class="field">
+            <span>Workspace Name</span>
+            <input id="wsNameInput" type="text" placeholder="e.g., Marvel Content Desk" required />
+          </label>
+          <label class="field">
+            <span>Slug (URL-safe)</span>
+            <input id="wsSlugInput" type="text" placeholder="e.g., marvel-desk-01" required />
+          </label>
+          <label class="field">
+            <span>Domain Profile</span>
+            <select id="wsProfileInput">
+              <option value="marvel_media">marvel_media (Marvel Canon &amp; Rumour Guardrails)</option>
+              <option value="generic_business">generic_business (B2B / SaaS / General Venture)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Workspace Mode</span>
+            <select id="wsModeInput">
+              <option value="controlled">controlled (allows synthetic baseline fixtures)</option>
+              <option value="live">live (strictly rejects synthetic fixtures)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Initial Virtual Budget (NON-MONETARY credits)</span>
+            <input id="wsBudgetInput" type="number" min="0" step="10" value="400" required />
+          </label>
+          <div class="field field-actions">
+            <button type="submit" class="btn btn-primary">Create Workspace &amp; Allocate Credits</button>
+          </div>
+        </form>
+      </section>
 
       <div id="bannerNotice" class="alert hidden" role="status"></div>
 
@@ -74,13 +113,19 @@
           <div id="kpiProfile" class="kpi-meta">—</div>
         </article>
         <article class="card kpi-card kpi-virtual">
-          <div class="kpi-label">Virtual Budget Available <span class="pill-nonmonetary">NON-MONETARY</span></div>
+          <div class="kpi-label">
+            <span>Virtual Budget Available</span>
+            <span class="pill-nonmonetary">NON-MONETARY</span>
+          </div>
           <div id="kpiVirtualBudget" class="kpi-value mono">—</div>
           <div id="kpiTrialBalance" class="kpi-meta mono">Trial balance: —</div>
         </article>
         <article class="card kpi-card kpi-actual">
-          <div class="kpi-label">Actual Expenditure <span class="pill-usd">REAL USD</span></div>
-          <div id="kpiActualUsd" class="kpi-value mono">$0.00</div>
+          <div class="kpi-label">
+            <span>Actual Expenditure</span>
+            <span class="pill-usd">REAL USD</span>
+          </div>
+          <div id="kpiActualUsd" class="kpi-value mono">$0.0000</div>
           <div id="kpiActualMicros" class="kpi-meta mono">0 micro-USD · Live providers disconnected</div>
         </article>
         <article class="card kpi-card">
@@ -93,27 +138,61 @@
       <nav class="tabs" aria-label="Control Center Sections">
         <button type="button" class="tab active" data-tab="tasks">Tasks &amp; Lifecycle</button>
         <button type="button" class="tab" data-tab="ledgers">Dual Ledgers</button>
-        <button type="button" class="tab" data-tab="evidence">Evidence &amp; Canon</button>
+        <button type="button" class="tab" data-tab="evidence">Evidence &amp; Memory</button>
+        <button type="button" class="tab" data-tab="competitions">Competitions</button>
         <button type="button" class="tab" data-tab="contracts">Contracts &amp; Scores</button>
         <button type="button" class="tab" data-tab="audit">Audit Chain</button>
       </nav>
 
       <section id="tab-tasks" class="card tab-panel">
         <div class="card-head">
-          <h3>Bounded Task Lifecycle</h3>
-          <span class="muted">Separation of duties enforced (<code>reviewer != owner</code>)</span>
+          <div>
+            <h3>Bounded Task Lifecycle</h3>
+            <span class="muted">Separation of duties enforced (<code>reviewer != owner</code>) · OS Subprocess Sandbox (<code>TB-2</code>)</span>
+          </div>
+          <button type="button" id="toggleNewGoalBtn" class="btn btn-primary">+ New Research Goal</button>
         </div>
+
+        <form id="newGoalForm" class="subpanel form-grid hidden">
+          <label class="field">
+            <span>Goal Title</span>
+            <input id="goalTitleInput" type="text" placeholder="e.g., MCU Phase 6 Audience Gap Study" required />
+          </label>
+          <label class="field">
+            <span>Objective</span>
+            <input id="goalObjInput" type="text" placeholder="Collect cited evidence, analyze gaps, and fact-check." required />
+          </label>
+          <label class="field">
+            <span>Bounty per Task (virtual credits)</span>
+            <input id="goalBountyInput" type="number" min="0" step="10" value="50" required />
+          </label>
+          <div class="field field-actions">
+            <button type="submit" class="btn btn-primary">Create Goal &amp; Propose 3-Task Plan</button>
+          </div>
+        </form>
+
+        <form id="rejectTaskForm" class="subpanel reject-bar hidden">
+          <input id="rejectTaskIdInput" type="hidden" />
+          <label class="field" style="flex:1 1 340px;">
+            <span>Rejection Correction Criteria (required — keeps virtual bounty escrowed)</span>
+            <input id="rejectCriteriaInput" type="text" placeholder="e.g., Separate single-origin rumours from official announcements" required />
+          </label>
+          <div class="field-actions">
+            <button type="submit" class="btn btn-danger">Confirm Reject</button>
+            <button type="button" id="cancelRejectBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Task</th>
-                <th>Type</th>
-                <th>Owner Role</th>
-                <th>Reviewer</th>
+                <th>Roles (Owner / Reviewer)</th>
                 <th>State</th>
-                <th>Bounty (cr)</th>
+                <th>Bounty</th>
                 <th>Attempts / Revs</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="tasksBody"></tbody>
@@ -129,6 +208,11 @@
               <span class="pill-nonmonetary">NON-MONETARY · SIMULATION ONLY</span>
             </div>
             <p class="muted">Double-entry integer accounting. Credits have zero cash value.</p>
+            <form id="topUpBudgetForm" class="inline-form">
+              <input id="topUpCreditsInput" type="number" min="10" step="10" value="100" required />
+              <input id="topUpRationaleInput" type="text" value="Owner virtual budget top-up" required />
+              <button type="submit" class="btn btn-secondary btn-sm">+ Allocate Credits</button>
+            </form>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -159,7 +243,7 @@
       <section id="tab-evidence" class="card tab-panel hidden">
         <div class="card-head">
           <h3>Evidence &amp; Provenance Store</h3>
-          <span class="muted">3-stage governance: draft → verified → human-promoted</span>
+          <span class="muted">3-stage governance: <code>draft</code> → Fact Checker <code>verified</code> → Human <code>promoted</code></span>
         </div>
         <div class="table-wrap">
           <table>
@@ -171,11 +255,37 @@
                 <th>Rights</th>
                 <th>Review Status</th>
                 <th>SHA-256</th>
+                <th>Governance</th>
               </tr>
             </thead>
             <tbody id="evidenceBody"></tbody>
           </table>
         </div>
+
+        <div class="subpanel" style="margin-top:18px;">
+          <div class="card-head">
+            <h3>Human-Promoted Canonical Workspace Memory</h3>
+            <span class="badge badge-ok">Durable Approved Knowledge Only</span>
+          </div>
+          <div id="canonicalMemoryList" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="tab-competitions" class="card tab-panel hidden">
+        <div class="card-head">
+          <div>
+            <h3>Candidate Competition Lab (Consensus Is Never Proof)</h3>
+            <span class="muted">Independently audits multiple candidate outputs against stored workspace evidence.</span>
+          </div>
+        </div>
+        <form id="competitionForm" class="inline-form">
+          <label for="compTaskSelect" class="field-label">Target Task</label>
+          <select id="compTaskSelect" class="select"></select>
+          <button type="submit" class="btn btn-primary">
+            Run False-Consensus vs. Verified-Minority Showdown
+          </button>
+        </form>
+        <div id="competitionsList" class="stack" style="margin-top:14px;"></div>
       </section>
 
       <section id="tab-contracts" class="card tab-panel hidden">
@@ -221,6 +331,24 @@
       </section>
     </section>
   </main>
+
+  <div id="timelineModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="timelineTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3 id="timelineTitle">Reconstructed Task Audit Timeline</h3>
+        <button type="button" id="closeTimelineBtn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div id="timelineMeta" class="muted mono"></div>
+      <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+        <table>
+          <thead>
+            <tr><th>Seq</th><th>Timestamp</th><th>Actor</th><th>Event</th><th>Hash</th></tr>
+          </thead>
+          <tbody id="timelineBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>
