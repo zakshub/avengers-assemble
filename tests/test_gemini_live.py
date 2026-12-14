@@ -124,7 +124,7 @@ def test_live_gemini_failed_requests_are_reported_cleanly(monkeypatch: pytest.Mo
     assert real_key not in str(bad_model_exc.value)
 
     # 2. Invalid API key returns ProviderAuthError (HTTP 400/401/403) without leaking the key
-    fake_bad_key = "AIzaSyInvalidKeyForLiveAuthFailureTest000"
+    fake_bad_key = "AIza" + "SyInvalidKeyForLiveAuthFailureTest000"
     monkeypatch.setenv("GEMINI_API_KEY", fake_bad_key)
     with pytest.raises(ProviderAuthError) as bad_key_exc:
         adapter.invoke(

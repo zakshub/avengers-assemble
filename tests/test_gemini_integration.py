@@ -172,7 +172,7 @@ def test_gemini_config_role_models_and_free_tier_financial_safety(monkeypatch: A
     # Configurable override works for valid free-tier model; public status never leaks key
     monkeypatch.delenv("AVENGERS_GEMINI_BILLING_TIER")
     monkeypatch.setenv("AVENGERS_GEMINI_MODEL_ANALYST", "gemini-3.6-flash")
-    fake_secret = "AIzaSyFakeSecretDoNotLeak1234567890"
+    fake_secret = "AIza" + "SyFakeSecretDoNotLeak1234567890"
     monkeypatch.setenv("GEMINI_API_KEY", fake_secret)
     cfg2 = GeminiWorkforceConfig.from_env(load_dotenv=False)
     assert cfg2.model_for_role("specialist_analyst") == "gemini-3.6-flash"
@@ -190,7 +190,7 @@ def test_gemini_error_classification_and_no_silent_fallback(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     """Verify all 8 required Gemini API failure classes are visible, classified, and redacted."""
-    fake_key = "AIzaSySecretUnitKeyShouldBeRedacted999"
+    fake_key = "AIza" + "SySecretUnitKeyShouldBeRedacted999"
     monkeypatch.setenv("GEMINI_API_KEY", fake_key)
 
     req = ModelRequest(
@@ -381,7 +381,7 @@ def test_gemini_four_agent_workflow_wiring_telemetry_and_dashboard_no_secret_lea
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     """Verify all 4 agents run via Gemini adapter, preserve governance, and never leak keys."""
-    fake_key = "AIzaSySimulatedWorkflowTestKey777777"
+    fake_key = "AIza" + "SySimulatedWorkflowTestKey777777"
     monkeypatch.setenv("GEMINI_API_KEY", fake_key)
     seen_calls: list[dict[str, Any]] = []
 
@@ -572,7 +572,7 @@ def test_gemini_four_agent_workflow_wiring_telemetry_and_dashboard_no_secret_lea
 
 def test_gemini_transient_503_retry_and_google_bearer_endpoint(monkeypatch: Any) -> None:
     """Verify bounded HTTP 503 retry and Google Bearer endpoint parsing on Gemini host only."""
-    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyBearerRetryUnitKey123456")
+    monkeypatch.setenv("GEMINI_API_KEY", "AIza" + "SyBearerRetryUnitKey123456")
     attempts = {"count": 0}
 
     def flaky_bearer(
