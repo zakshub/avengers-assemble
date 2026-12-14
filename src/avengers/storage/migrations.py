@@ -406,4 +406,29 @@ MIGRATIONS: list[tuple[int, str, str]] = [
         CREATE INDEX idx_competition_runs_workspace ON competition_runs(workspace_id, task_id);
         """,
     ),
+    (
+        3,
+        "0003_gemini_telemetry_columns",
+        """
+        ALTER TABLE actual_cost_entries ADD COLUMN model_version TEXT;
+        ALTER TABLE actual_cost_entries
+            ADD COLUMN thoughts_tokens INTEGER NOT NULL DEFAULT 0 CHECK (thoughts_tokens >= 0);
+        ALTER TABLE actual_cost_entries
+            ADD COLUMN total_tokens INTEGER NOT NULL DEFAULT 0 CHECK (total_tokens >= 0);
+        ALTER TABLE actual_cost_entries ADD COLUMN billing_tier TEXT NOT NULL DEFAULT 'local';
+        ALTER TABLE actual_cost_entries ADD COLUMN response_id TEXT;
+
+        ALTER TABLE model_runs ADD COLUMN model_version TEXT;
+        ALTER TABLE model_runs
+            ADD COLUMN input_tokens INTEGER NOT NULL DEFAULT 0 CHECK (input_tokens >= 0);
+        ALTER TABLE model_runs
+            ADD COLUMN output_tokens INTEGER NOT NULL DEFAULT 0 CHECK (output_tokens >= 0);
+        ALTER TABLE model_runs
+            ADD COLUMN thoughts_tokens INTEGER NOT NULL DEFAULT 0 CHECK (thoughts_tokens >= 0);
+        ALTER TABLE model_runs
+            ADD COLUMN total_tokens INTEGER NOT NULL DEFAULT 0 CHECK (total_tokens >= 0);
+        ALTER TABLE model_runs ADD COLUMN billing_tier TEXT NOT NULL DEFAULT 'local';
+        ALTER TABLE model_runs ADD COLUMN response_id TEXT;
+        """,
+    ),
 ]

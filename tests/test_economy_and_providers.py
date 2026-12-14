@@ -9,7 +9,12 @@ from typing import Any
 import pytest
 
 from avengers.app import AvengersPlatform
-from avengers.errors import PolicyDeniedError, SpendViolationError, ValidationError
+from avengers.errors import (
+    PolicyDeniedError,
+    ProviderAuthError,
+    SpendViolationError,
+    ValidationError,
+)
 from avengers.gateway.providers import (
     AnthropicProviderAdapter,
     GeminiProviderAdapter,
@@ -244,11 +249,11 @@ def test_competitive_bidding_and_non_consensus_evidence_judging(tmp_path: Path) 
 def test_http_provider_adapters_fail_closed_and_compute_exact_micro_costs(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
-    """Verify GPT, Claude, Gemini, and OpenRouterFree adapters fail closed without keys."""
+    """Verify HTTP provider adapters fail closed without keys and compute exact micro-USD."""
     for env_key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(env_key, raising=False)
 
-    platform = AvengersPlatform(tmp_path / "providers.sqlite3")
+    platform = AvengersPlatform(tmp_path / "providers.sqlite3", exclusive_live_provider=None)
     try:
         owner = platform.bootstrap_owner()
         ws = platform.control_plane.create_workspace(actor=owner, slug="prov-ws", name="Providers")
@@ -271,9 +276,9 @@ def test_http_provider_adapters_fail_closed_and_compute_exact_micro_costs(
             AnthropicProviderAdapter().invoke(
                 ModelRequest(provider="anthropic", model="claude-3-5-haiku", **req_base)
             )
-        with pytest.raises(ValidationError, match="GEMINI_API_KEY"):
+        with pytest.raises(ProviderAuthError, match="GEMINI_API_KEY"):
             GeminiProviderAdapter().invoke(
-                ModelRequest(provider="gemini", model="gemini-2.0-flash", **req_base)
+                ModelRequest(provider="gemini", model="gemini-4-hydrogen", **req_base)
             )
         with pytest.raises(SpendViolationError, match=":free"):
             OpenRouterFreeAdapter().invoke(

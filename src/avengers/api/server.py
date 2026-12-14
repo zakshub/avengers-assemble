@@ -11,10 +11,25 @@ from typing import Any
 from urllib.parse import urlparse
 
 from avengers.app import AvengersPlatform
-from avengers.errors import AuthorizationError, AvengersError, NotFoundError, ValidationError
+from avengers.audit.logger import redact_secrets
+from avengers.errors import (
+    AuthorizationError,
+    AvengersError,
+    NotFoundError,
+    ProviderError,
+    ProviderQuotaExhaustedError,
+    ProviderRateLimitError,
+    ProviderTimeoutError,
+    ProviderUnavailableError,
+    ValidationError,
+)
 from avengers.evaluation.benchmark import CONTROLLED_B2B_SOURCES
 from avengers.models import Actor, ActorType, TaskState, WorkspaceMode, require_strict_int
-from avengers.workflows import CONTROLLED_MARVEL_SOURCES, run_controlled_marvel_workflow
+from avengers.workflows import (
+    CONTROLLED_MARVEL_SOURCES,
+    LIVE_PUBLIC_MARVEL_SOURCES,
+    run_controlled_marvel_workflow,
+)
 
 _WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 _STATIC_ASSETS: dict[str, tuple[str, str]] = {
@@ -103,14 +118,51 @@ def create_control_plane_server(
             )
 
         def _handle_error(self, exc: Exception) -> None:
+            safe_msg = str(redact_secrets(str(exc)))
             if isinstance(exc, AuthorizationError):
-                self._send_json(HTTPStatus.UNAUTHORIZED, {"error": str(exc)})
+                self._send_json(HTTPStatus.UNAUTHORIZED, {"error": safe_msg})
             elif isinstance(exc, NotFoundError):
-                self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": safe_msg})
+            elif isinstance(exc, (ProviderRateLimitError, ProviderQuotaExhaustedError)):
+                self._send_json(
+                    HTTPStatus.TOO_MANY_REQUESTS,
+                    {
+                        "error": safe_msg,
+                        "provider": exc.provider,
+                        "failure_class": exc.failure_class,
+                    },
+                )
+            elif isinstance(exc, ProviderTimeoutError):
+                self._send_json(
+                    HTTPStatus.GATEWAY_TIMEOUT,
+                    {
+                        "error": safe_msg,
+                        "provider": exc.provider,
+                        "failure_class": exc.failure_class,
+                    },
+                )
+            elif isinstance(exc, ProviderUnavailableError):
+                self._send_json(
+                    HTTPStatus.SERVICE_UNAVAILABLE,
+                    {
+                        "error": safe_msg,
+                        "provider": exc.provider,
+                        "failure_class": exc.failure_class,
+                    },
+                )
+            elif isinstance(exc, ProviderError):
+                self._send_json(
+                    HTTPStatus.BAD_GATEWAY,
+                    {
+                        "error": safe_msg,
+                        "provider": exc.provider,
+                        "failure_class": exc.failure_class,
+                    },
+                )
             elif isinstance(exc, AvengersError):
-                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": safe_msg})
             else:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": safe_msg})
 
         def do_GET(self) -> None:
             raw_path = urlparse(self.path).path
@@ -135,6 +187,7 @@ def create_control_plane_server(
                         "status": "ok",
                         "schema_version": platform.db.schema_version(),
                         "audit_chain_valid": chain.valid,
+                        "ai_provider": platform.gemini_config.public_status(),
                     },
                 )
                 return
@@ -250,6 +303,9 @@ def create_control_plane_server(
                                 ws_id
                             ),
                             "actual_cost_entries": platform.actual_costs.list_entries(ws_id),
+                            "token_usage": platform.actual_costs.token_usage_summary(ws_id),
+                            "model_runs": platform.gateway.list_runs(ws_id),
+                            "ai_provider": platform.gemini_config.public_status(),
                             "audit_chain_valid": chain.valid,
                             "audit_total_chain_events": chain.event_count,
                             "audit_events": platform.audit.list_events(
@@ -451,6 +507,9 @@ def create_control_plane_server(
                         ws = platform.control_plane.get_workspace(ws_id)
                         title = str(body["title"]).strip()
                         objective = str(body["objective"]).strip()
+                        execution_backend = str(
+                            body.get("execution_backend", "deterministic_local")
+                        ).strip()
                         bounty_each = require_strict_int(
                             body.get("bounty_per_task", 50), "bounty_per_task"
                         )
@@ -459,11 +518,14 @@ def create_control_plane_server(
                         total_budget = bounty_each * 3
                         sources = body.get("sources")
                         if not isinstance(sources, list) or not sources:
-                            sources = (
-                                CONTROLLED_MARVEL_SOURCES
-                                if ws.domain_profile == "marvel_media"
-                                else CONTROLLED_B2B_SOURCES
-                            )
+                            if ws.workspace_mode == WorkspaceMode.LIVE:
+                                sources = LIVE_PUBLIC_MARVEL_SOURCES
+                            else:
+                                sources = (
+                                    CONTROLLED_MARVEL_SOURCES
+                                    if ws.domain_profile == "marvel_media"
+                                    else CONTROLLED_B2B_SOURCES
+                                )
 
                         goal_key = f"ui-goal:{ws_id}:{secrets.token_hex(6)}"
                         goal = platform.orchestrator.create_goal(
@@ -474,6 +536,28 @@ def create_control_plane_server(
                             approved_budget_credits=total_budget,
                             idempotency_key=goal_key,
                         )
+                        if execution_backend == "gemini":
+                            plan_out = platform.runtime.run_orchestrator_plan(
+                                workspace_id=ws_id,
+                                goal_id=goal["id"],
+                                title=title,
+                                objective=objective,
+                                approved_budget_credits=total_budget,
+                                sources=sources,
+                                idempotency_prefix=goal_key,
+                                execution_backend="gemini",
+                                is_synthetic=ws.workspace_mode == WorkspaceMode.CONTROLLED,
+                            )
+                            self._send_json(
+                                HTTPStatus.CREATED,
+                                {
+                                    "goal": goal,
+                                    "tasks": plan_out["tasks"],
+                                    "model_telemetry": plan_out["model_telemetry"],
+                                },
+                            )
+                            return
+
                         orch = Actor(ActorType.ORCHESTRATOR, "agent:orchestrator", "orchestrator")
                         t1 = platform.orchestrator.propose_task(
                             actor=orch,
@@ -663,6 +747,9 @@ def create_control_plane_server(
                                 task = platform.orchestrator.assign_task(
                                     actor=orch, workspace_id=ws_id, task_id=task_id
                                 )
+                            execution_backend = str(
+                                body.get("execution_backend", "deterministic_local")
+                            ).strip()
                             is_synth = bool(
                                 body.get(
                                     "is_synthetic", ws.workspace_mode == WorkspaceMode.CONTROLLED
@@ -682,6 +769,7 @@ def create_control_plane_server(
                                     source_inputs=sources,
                                     idempotency_key=idem,
                                     is_synthetic=is_synth,
+                                    execution_backend=execution_backend,
                                 )
                             elif ttype == "analysis.synthesize":
                                 manual_out = body.get("manual_output")
@@ -702,6 +790,7 @@ def create_control_plane_server(
                                     idempotency_key=idem,
                                     manual_output=manual_out,
                                     is_synthetic=is_synth,
+                                    execution_backend=execution_backend,
                                 )
                             elif ttype == "audit.fact_check":
                                 target_tid = str(
@@ -718,6 +807,7 @@ def create_control_plane_server(
                                     target_task_id=target_tid,
                                     idempotency_key=idem,
                                     is_synthetic=is_synth,
+                                    execution_backend=execution_backend,
                                 )
                             else:
                                 raise ValidationError(f"Unsupported task_type '{ttype}'")

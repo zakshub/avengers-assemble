@@ -199,7 +199,7 @@ def test_model_gateway_fail_closed_failed_route_tracking_and_competition(tmp_pat
             workspace_mode=WorkspaceMode.CONTROLLED,
         )
 
-        # Unallowlisted route fails closed
+        # Unallowlisted Gemini model route fails closed
         with pytest.raises(SpendViolationError):
             platform.gateway.dispatch(
                 actor=owner,
@@ -209,17 +209,17 @@ def test_model_gateway_fail_closed_failed_route_tracking_and_competition(tmp_pat
                     role_id="market_researcher",
                     operation="test",
                     payload={},
-                    provider="openai",
-                    model="gpt-5-paid",
+                    provider="gemini",
+                    model="gemini-4-carbon",
                     execution_mode=ExecutionMode.LIVE_PROVIDER,
                 ),
             )
 
-        # Unverified pricing on live route fails closed
+        # Unverified pricing on live Gemini route fails closed
         platform.gateway.allow_route(
             RoutePolicy(
-                provider="anthropic",
-                model="claude-unknown",
+                provider="gemini",
+                model="gemini-unpriced",
                 execution_mode=ExecutionMode.LIVE_PROVIDER,
                 estimated_cost_micros=0,
                 pricing_verified=False,
@@ -234,18 +234,18 @@ def test_model_gateway_fail_closed_failed_route_tracking_and_competition(tmp_pat
                     role_id="market_researcher",
                     operation="test",
                     payload={},
-                    provider="anthropic",
-                    model="claude-unknown",
+                    provider="gemini",
+                    model="gemini-unpriced",
                     execution_mode=ExecutionMode.LIVE_PROVIDER,
                 ),
             )
 
-        # Connected provider required (never silently mocks missing live adapter)
+        # Connected provider required (never silently mocks missing adapter)
         platform.gateway.allow_route(
             RoutePolicy(
-                provider="gemini_unconnected",
-                model="gemini-free",
-                execution_mode=ExecutionMode.LIVE_PROVIDER,
+                provider="unconnected_local_adapter",
+                model="missing-v1",
+                execution_mode=ExecutionMode.DETERMINISTIC_LOCAL,
                 estimated_cost_micros=0,
                 pricing_verified=True,
             )
@@ -259,9 +259,9 @@ def test_model_gateway_fail_closed_failed_route_tracking_and_competition(tmp_pat
                     role_id="market_researcher",
                     operation="test",
                     payload={},
-                    provider="gemini_unconnected",
-                    model="gemini-free",
-                    execution_mode=ExecutionMode.LIVE_PROVIDER,
+                    provider="unconnected_local_adapter",
+                    model="missing-v1",
+                    execution_mode=ExecutionMode.DETERMINISTIC_LOCAL,
                 ),
             )
 

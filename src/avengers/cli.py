@@ -10,8 +10,9 @@ from typing import Any
 
 from avengers.api.server import create_control_plane_server
 from avengers.app import AvengersPlatform
+from avengers.audit.logger import redact_secrets
 from avengers.evaluation.benchmark import run_multi_workspace_evaluation
-from avengers.workflows import run_controlled_marvel_workflow
+from avengers.workflows import run_controlled_marvel_workflow, run_gemini_workforce_workflow
 
 
 def _emit(data: dict[str, Any]) -> None:
@@ -33,9 +34,19 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("init", help="Initialize SQLite WAL store and register 4 MVP agent contracts")
     sub.add_parser("status", help="Inspect workspaces, balances, actual costs, and audit integrity")
     sub.add_parser(
+        "gemini-status",
+        help="Inspect exclusive Google Gemini configuration and model assignments (no secrets)",
+    )
+    sub.add_parser(
         "run-demo",
         help="Run a controlled synthetic/deterministic Marvel research workflow ($0.00 spend)",
     )
+    gem_run = sub.add_parser(
+        "run-gemini",
+        help="Run all 4 MVP agents end-to-end via real Google Gemini API (Free Tier, $0.00)",
+    )
+    gem_run.add_argument("--slug", default="marvel-gemini-live")
+    gem_run.add_argument("--domain", default="marvel_media")
     sub.add_parser(
         "eval-suite",
         help="Run N=5 multi-workspace evaluation across Marvel and B2B SaaS workspaces ($0.00)",
@@ -73,8 +84,13 @@ def main(argv: list[str] | None = None) -> int:
                         f"{c.role_id}@v{c.version}"
                         for c in platform.contracts.list_active_contracts()
                     ],
+                    "ai_provider": platform.gemini_config.public_status(),
                 }
             )
+            return 0
+
+        if args.command == "gemini-status":
+            _emit(platform.gemini_config.public_status())
             return 0
 
         if args.command == "status":
@@ -90,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
                         "virtual_balances": platform.vledger.get_workspace_balances(ws.id),
                         "virtual_trial_balance": platform.vledger.trial_balance(ws.id),
                         "actual_cost_micros": platform.actual_costs.total_actual_cost_micros(ws.id),
+                        "token_usage": platform.actual_costs.token_usage_summary(ws.id),
                     }
                 )
             _emit(
@@ -97,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
                     "schema_version": platform.db.schema_version(),
                     "audit_chain_valid": chain.valid,
                     "audit_event_count": chain.event_count,
+                    "ai_provider": platform.gemini_config.public_status(),
                     "workspaces": workspaces_out,
                 }
             )
@@ -104,6 +122,26 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "run-demo":
             result = run_controlled_marvel_workflow(platform, owner)
+            _emit(result)
+            return 0
+
+        if args.command == "run-gemini":
+            try:
+                result = run_gemini_workforce_workflow(
+                    platform,
+                    owner,
+                    workspace_slug=args.slug,
+                    domain_profile=args.domain,
+                )
+            except Exception as exc:
+                _emit(
+                    {
+                        "status": "failed",
+                        "error_type": type(exc).__name__,
+                        "error": str(redact_secrets(str(exc))),
+                    }
+                )
+                return 2
             _emit(result)
             return 0
 
