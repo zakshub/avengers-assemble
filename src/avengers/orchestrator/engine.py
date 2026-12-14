@@ -813,6 +813,20 @@ class OrchestratorService:
             ).fetchall()
         return [self._row_to_task(r) for r in rows]
 
+    def list_goals(self, workspace_id: str) -> list[dict[str, Any]]:
+        rows = self.db.connection.execute(
+            "SELECT * FROM goals WHERE workspace_id = ? ORDER BY created_at DESC;",
+            (workspace_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def list_task_dependencies(self, task_id: str) -> list[str]:
+        rows = self.db.connection.execute(
+            "SELECT depends_on_task_id FROM task_dependencies WHERE task_id = ?;",
+            (task_id,),
+        ).fetchall()
+        return [str(r["depends_on_task_id"]) for r in rows]
+
     def _unmet_dependencies(self, task_id: str) -> list[str]:
         rows = self.db.connection.execute(
             """

@@ -316,6 +316,36 @@ class EvidenceStore:
             "promoted_at": ts,
         }
 
+    def list_memory(self, workspace_id: str, *, actor: Actor) -> list[dict[str, Any]]:
+        """List durable canonical workspace memory promoted with explicit human approval."""
+        self.policy.enforce(actor=actor, workspace_id=workspace_id, action="evidence.read")
+        rows = self.db.connection.execute(
+            """
+            SELECT m.*, e.source_ref, e.canon_class, e.origin_group, e.integrity_hash
+            FROM workspace_memory m
+            JOIN evidence_items e ON e.id = m.evidence_id
+            WHERE m.workspace_id = ?
+            ORDER BY m.promoted_at DESC;
+            """,
+            (workspace_id,),
+        ).fetchall()
+        return [
+            {
+                "id": str(r["id"]),
+                "workspace_id": str(r["workspace_id"]),
+                "evidence_id": str(r["evidence_id"]),
+                "summary": str(r["summary"]),
+                "promoted_by": str(r["promoted_by"]),
+                "approval_id": str(r["approval_id"]),
+                "promoted_at": str(r["promoted_at"]),
+                "source_ref": str(r["source_ref"]),
+                "canon_class": str(r["canon_class"]),
+                "origin_group": str(r["origin_group"]),
+                "integrity_hash": str(r["integrity_hash"]),
+            }
+            for r in rows
+        ]
+
     @staticmethod
     def _row_to_dict(row: Any) -> dict[str, Any]:
         return {
