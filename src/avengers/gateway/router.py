@@ -11,9 +11,11 @@ import time
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from avengers.audit.logger import AuditLogger
+from avengers.audit.logger import AuditLogger, redact_secrets
 from avengers.control_plane.auth import ControlPlane
 from avengers.errors import (
+    PolicyDeniedError,
+    ProviderError,
     SpendViolationError,
     SyntheticDataBoundaryError,
     ValidationError,
@@ -54,6 +56,7 @@ class ModelRequest:
     execution_mode: ExecutionMode
     approval_id: str | None = None
     is_synthetic: bool = False
+    system_instruction: str | None = None
 
 
 @dataclass(frozen=True)
@@ -69,10 +72,15 @@ class ModelResponse:
     pricing_verified: bool = True
     is_synthetic: bool = False
     latency_ms: int = 0
+    model_version: str = ""
+    thoughts_tokens: int = 0
+    total_tokens: int = 0
+    billing_tier: str = "local"
+    response_id: str | None = None
 
 
 class ModelProviderAdapter(Protocol):
-    """Provider-neutral adapter contract (local, replay, or future approved GPT/Claude/Gemini)."""
+    """Provider-neutral adapter contract (local deterministic or exclusive Google Gemini)."""
 
     provider_name: str
     execution_mode: ExecutionMode
@@ -91,33 +99,79 @@ class ModelGateway:
         control_plane: ControlPlane,
         policy: PolicyEngine,
         actual_cost_ledger: ActualCostLedgerService,
+        *,
+        exclusive_live_provider: str | None = None,
     ) -> None:
         self.db = db
         self.audit = audit
         self.control_plane = control_plane
         self.policy = policy
         self.actual_cost_ledger = actual_cost_ledger
+        self._exclusive_live_provider = exclusive_live_provider
         self._adapters: dict[str, ModelProviderAdapter] = {}
         self._allowlist: dict[tuple[str, str], RoutePolicy] = {}
         self._failed_routes_by_task: dict[str, set[tuple[str, str]]] = {}
 
+    @property
+    def exclusive_live_provider(self) -> str | None:
+        return self._exclusive_live_provider
+
+    def set_exclusive_live_provider(self, provider: str | None) -> None:
+        self._exclusive_live_provider = provider
+
+    def _assert_live_provider_allowed(self, provider: str, mode: ExecutionMode) -> None:
+        if (
+            mode == ExecutionMode.LIVE_PROVIDER
+            and self._exclusive_live_provider is not None
+            and provider != self._exclusive_live_provider
+        ):
+            raise PolicyDeniedError(
+                f"Live AI provider '{provider}' is blocked; only "
+                f"'{self._exclusive_live_provider}' is permitted.",
+                action="model.provider_isolation",
+                code="non_exclusive_provider_blocked",
+            )
+
     def register_adapter(self, adapter: ModelProviderAdapter) -> None:
+        self._assert_live_provider_allowed(adapter.provider_name, adapter.execution_mode)
         self._adapters[adapter.provider_name] = adapter
 
     def allow_route(self, route: RoutePolicy) -> None:
+        self._assert_live_provider_allowed(route.provider, route.execution_mode)
         require_strict_int(route.estimated_cost_micros, "estimated_cost_micros")
         if route.estimated_cost_micros < 0:
             raise ValidationError("estimated_cost_micros cannot be negative")
         self._allowlist[(route.provider, route.model)] = route
 
     def dispatch(self, *, actor: Actor, request: ModelRequest) -> ModelResponse:
-        """Validate policy, allowlist, and spend ceiling before calling any adapter."""
+        """Validate policy, provider exclusivity, allowlist, and spend ceiling before calling."""
         ws = self.control_plane.get_workspace(request.workspace_id)
         if ws.workspace_mode == WorkspaceMode.LIVE and (
             request.is_synthetic or request.execution_mode == ExecutionMode.FIXTURE_REPLAY
         ):
             raise SyntheticDataBoundaryError(
                 "fixture_replay or synthetic runs are blocked in live workspaces"
+            )
+
+        if (
+            request.execution_mode == ExecutionMode.LIVE_PROVIDER
+            and self._exclusive_live_provider is not None
+            and request.provider != self._exclusive_live_provider
+        ):
+            self._record_denied_run(
+                actor=actor,
+                request=request,
+                failure_class="non_exclusive_provider_blocked",
+                reason=(
+                    f"Provider '{request.provider}' is blocked; only "
+                    f"'{self._exclusive_live_provider}' is permitted"
+                ),
+            )
+            raise PolicyDeniedError(
+                f"Live AI provider '{request.provider}' is blocked; only "
+                f"'{self._exclusive_live_provider}' is permitted.",
+                action="model.provider_isolation",
+                code="non_exclusive_provider_blocked",
             )
 
         route_key = (request.provider, request.model)
@@ -189,13 +243,17 @@ class ModelGateway:
             raw = adapter.invoke(request)
         except Exception as exc:
             latency_ms = max(0, int((time.monotonic() - t0) * 1000))
+            failure_class = (
+                exc.failure_class if isinstance(exc, ProviderError) else type(exc).__name__
+            )
+            http_status = exc.http_status if isinstance(exc, ProviderError) else None
             if request.task_id:
                 self._failed_routes_by_task.setdefault(request.task_id, set()).add(route_key)
             self._persist_run(
                 run_id=run_id,
                 request=request,
                 status="failed",
-                failure_class=type(exc).__name__,
+                failure_class=failure_class,
                 cost_micros=0,
                 latency_ms=latency_ms,
                 output_hash=None,
@@ -210,7 +268,9 @@ class ModelGateway:
                     "run_id": run_id,
                     "provider": request.provider,
                     "model": request.model,
-                    "failure_class": type(exc).__name__,
+                    "failure_class": failure_class,
+                    "http_status": http_status,
+                    "error": redact_secrets(str(exc)),
                 },
             )
             raise
@@ -221,10 +281,23 @@ class ModelGateway:
             raise ValidationError("Model adapter must return a structured dict under 'output'")
         input_tokens = require_strict_int(raw.get("input_tokens", 0), "input_tokens")
         output_tokens = require_strict_int(raw.get("output_tokens", 0), "output_tokens")
+        thoughts_tokens = require_strict_int(raw.get("thoughts_tokens", 0), "thoughts_tokens")
+        raw_total = raw.get("total_tokens")
+        total_tokens = (
+            input_tokens + output_tokens + thoughts_tokens
+            if raw_total is None
+            else require_strict_int(raw_total, "total_tokens")
+        )
         actual_cost_micros = require_strict_int(
             raw.get("actual_cost_micros", 0), "actual_cost_micros"
         )
         pricing_verified = bool(raw.get("pricing_verified", route.pricing_verified))
+        model_version = str(raw.get("model_version") or request.model)
+        billing_tier = str(
+            raw.get("billing_tier")
+            or ("local" if request.execution_mode != ExecutionMode.LIVE_PROVIDER else "free_tier")
+        )
+        response_id = str(raw["response_id"]) if raw.get("response_id") else None
 
         # Post-flight spend verification: reject surprise non-zero cost without approval
         if actual_cost_micros > 0 and (
@@ -238,6 +311,13 @@ class ModelGateway:
                 cost_micros=actual_cost_micros,
                 latency_ms=latency_ms,
                 output_hash=None,
+                model_version=model_version,
+                input_tokens=input_tokens,
+                output_tokens=output_tokens,
+                thoughts_tokens=thoughts_tokens,
+                total_tokens=total_tokens,
+                billing_tier=billing_tier,
+                response_id=response_id,
             )
             raise SpendViolationError(
                 f"Post-flight cost {actual_cost_micros} micros reported without live paid approval"
@@ -254,6 +334,11 @@ class ModelGateway:
             operation=request.operation,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            thoughts_tokens=thoughts_tokens,
+            total_tokens=total_tokens,
+            model_version=model_version,
+            billing_tier=billing_tier,
+            response_id=response_id,
             amount_micros=actual_cost_micros,
             pricing_verified=pricing_verified,
             approval_id=request.approval_id,
@@ -267,6 +352,37 @@ class ModelGateway:
             cost_micros=actual_cost_micros,
             latency_ms=latency_ms,
             output_hash=out_hash,
+            model_version=model_version,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            thoughts_tokens=thoughts_tokens,
+            total_tokens=total_tokens,
+            billing_tier=billing_tier,
+            response_id=response_id,
+        )
+        self.audit.record(
+            event_type="gateway.dispatch_succeeded",
+            actor_type=actor.actor_type,
+            actor_id=actor.actor_id,
+            workspace_id=request.workspace_id,
+            task_id=request.task_id,
+            payload={
+                "run_id": run_id,
+                "role_id": request.role_id,
+                "operation": request.operation,
+                "provider": request.provider,
+                "model": request.model,
+                "model_version": model_version,
+                "execution_mode": str(request.execution_mode),
+                "billing_tier": billing_tier,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "thoughts_tokens": thoughts_tokens,
+                "total_tokens": total_tokens,
+                "actual_cost_micros": actual_cost_micros,
+                "latency_ms": latency_ms,
+                "response_id": response_id,
+            },
         )
         return ModelResponse(
             run_id=run_id,
@@ -280,6 +396,11 @@ class ModelGateway:
             pricing_verified=pricing_verified,
             is_synthetic=request.is_synthetic,
             latency_ms=latency_ms,
+            model_version=model_version,
+            thoughts_tokens=thoughts_tokens,
+            total_tokens=total_tokens,
+            billing_tier=billing_tier,
+            response_id=response_id,
         )
 
     def compare_candidates(
@@ -344,6 +465,18 @@ class ModelGateway:
             },
         )
 
+    def list_runs(self, workspace_id: str, *, limit: int = 100) -> list[dict[str, Any]]:
+        rows = self.db.connection.execute(
+            """
+            SELECT * FROM model_runs
+            WHERE workspace_id = ?
+            ORDER BY created_at ASC
+            LIMIT ?;
+            """,
+            (workspace_id, limit),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
     def _persist_run(
         self,
         *,
@@ -354,6 +487,13 @@ class ModelGateway:
         cost_micros: int,
         latency_ms: int,
         output_hash: str | None,
+        model_version: str | None = None,
+        input_tokens: int = 0,
+        output_tokens: int = 0,
+        thoughts_tokens: int = 0,
+        total_tokens: int = 0,
+        billing_tier: str = "local",
+        response_id: str | None = None,
     ) -> None:
         with self.db.transaction() as conn:
             conn.execute(
@@ -361,8 +501,10 @@ class ModelGateway:
                 INSERT INTO model_runs (
                     id, workspace_id, task_id, role_id, provider, model, execution_mode,
                     status, failure_class, is_synthetic, cost_micros, latency_ms,
-                    output_hash, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    output_hash, created_at,
+                    model_version, input_tokens, output_tokens, thoughts_tokens,
+                    total_tokens, billing_tier, response_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     run_id,
@@ -379,5 +521,12 @@ class ModelGateway:
                     latency_ms,
                     output_hash,
                     utc_now_iso(),
+                    model_version or request.model,
+                    input_tokens,
+                    output_tokens,
+                    thoughts_tokens,
+                    total_tokens,
+                    billing_tier,
+                    response_id,
                 ),
             )

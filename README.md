@@ -8,18 +8,18 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** M5 Interactive Control Center Cockpit complete locally; awaiting owner constitution sign-off (`#1`) before any live provider connection or Phase 8 role expansion  
-**Implementation status:** Implemented & Tested locally + GitHub Actions CI verified (Python 3.12 + SQLite WAL, zero external runtime deps, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, fail-closed GPT/Claude/Gemini/OpenRouter adapters, interactive `127.0.0.1` Control Center Web UI verified in live browser E2E walkthrough, 31 automated tests including `AT-01`–`AT-14`)  
+**Stage:** M6 Exclusive Google Gemini API Integration (`#35`) implemented and live-verified on Free Tier (`$0.00`) across all 4 MVP agents; awaiting owner constitution sign-off (`#1`) before any paid billing or Phase 8 role expansion  
+**Implementation status:** Implemented & Tested locally (offline + live Google Gemini API) and GitHub Actions CI verified (Python 3.12 + SQLite WAL schema v3, zero external runtime deps, exclusive Google Gemini API provider with Free-Tier financial safety, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, interactive `127.0.0.1` Control Center Web UI, 38 automated tests including `AT-01`–`AT-14`, Gemini isolation/error tests, and 2 live Gemini API tests)  
 **Production status:** Not deployed  
-**External providers:** Not connected (HTTP adapters fail closed by default when keys/approvals are absent)  
-**Paid API budget:** Zero by default (`$0.00` actual spend verified)
+**External providers:** Google Gemini API (`generativelanguage.googleapis.com`) is the **exclusive** live AI provider (OpenAI, Anthropic, OpenRouter, and all other providers are hard-blocked on default platform boot; falls back to nothing silently and fails closed when keys/quota are absent)  
+**Paid API budget:** Zero by default (`$0.00` actual spend verified; Google Cloud Billing NOT activated; paid-only models blocked)
 
 Do not interpret a planned capability as implemented. Every status report must distinguish proposed, specified, implemented, tested, approved and deployed.
 
 ## Quick start (local, `$0.00`, Python 3.12+)
 
 ```bash
-# Run full verification suite (unit, security, sandbox TB-2, economy, CLI, API, and AT-01..AT-14)
+# Run offline verification suite (36 offline tests; 2 live Gemini tests skipped unless opted in)
 PYTHONPATH=src pytest -v
 
 # Initialize local SQLite WAL store & run controlled synthetic Marvel research baseline
@@ -32,7 +32,27 @@ PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 audit-verify
 PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 serve --port 8788 --print-token
 ```
 
-See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured `N=1` and `N=5` multi-workspace baseline results and limitations.
+### Google Gemini API quick start (Free Tier `$0.00`, exclusive live provider)
+
+> **Important billing disclosure:** A consumer **Google AI Pro** subscription and **Google AI Studio Gemini API** usage/billing are completely separate systems. Do **not** assume Google AI Pro includes Gemini API credits. Avengers Assemble enforces the **Google AI Studio Free Tier (`$0.00`)** by default, blocks paid-only models (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`), and requires explicit human approval before any paid billing is enabled.
+
+1. Generate a Gemini API key in **Google AI Studio** (`aistudio.google.com/apikey`) **without** linking Google Cloud Billing.
+2. Copy `.env.example` to `.env` (already excluded by `.gitignore`) and set `GEMINI_API_KEY=...` locally, or export `GEMINI_API_KEY` in your shell environment. Never paste keys into source code, Git, logs, or chat messages.
+3. Verify safe, secret-free configuration and run all 4 MVP agents (`orchestrator` → `gemini-4-hydrogen`, `market_researcher` → `gemini-3.5-flash-lite`, `specialist_analyst` → `gemini-4-hydrogen`, `fact_checker` → `gemini-4-hydrogen`; all configurable via `AVENGERS_GEMINI_MODEL_*` env vars):
+
+```bash
+# Check provider lock, billing tier, and configured role models (never prints API key)
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 gemini-status
+
+# Execute the full 4-agent Marvel workforce using real Google Gemini API calls
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 run-gemini
+PYTHONPATH=src python3 -m avengers --db data/avengers.sqlite3 audit-verify
+
+# Run full offline + live Google Gemini integration suite (38 tests)
+AVENGERS_RUN_LIVE_GEMINI_TESTS=1 PYTHONPATH=src pytest -v --tb=short
+```
+
+See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured `N=1`, `N=5` multi-workspace, and live 4-agent Gemini API baseline results and limitations.
 
 ## Start here
 
@@ -67,7 +87,7 @@ This repository is the source of truth for this product. Other Zakshub repositor
 
 ## Project management
 
-- **Issues & Milestones:** GitHub Issues organized into Milestones `M0`–`M5` (`#1` human constitution sign-off and `#11` Projects V2 Web UI view grouping/sorting remain open for owner action).
+- **Issues & Milestones:** GitHub Issues organized into Milestones `M0`–`M6` (`#1` human constitution sign-off and `#11` Projects V2 Web UI view grouping/sorting remain open for owner action).
 - **Dedicated Board (Configured & API-Verified):** [Avengers Assemble (GitHub Projects V2 #4)](https://github.com/users/zakshub/projects/4) — linked to `zakshub/avengers-assemble` with all 8 required fields, 5 views, and all tracked issues. *(Note: GitHub GraphQL API does not allow setting table `groupBy`/`sortBy`; apply 1-click Web UI saves on `Roadmap` → Group by `Phase` and `Backlog` → Sort by `Priority`.)*
 - **Portfolio Tracker (Intact):** [Zakshub Portfolio (#2)](https://github.com/users/zakshub/projects/2) remains the portfolio-level tracker.
 

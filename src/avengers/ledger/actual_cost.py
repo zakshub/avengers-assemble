@@ -41,6 +41,11 @@ class ActualCostLedgerService:
         task_id: str | None = None,
         input_tokens: int = 0,
         output_tokens: int = 0,
+        thoughts_tokens: int = 0,
+        total_tokens: int | None = None,
+        model_version: str | None = None,
+        billing_tier: str = "local",
+        response_id: str | None = None,
         currency: str = "USD",
         approval_id: str | None = None,
     ) -> str:
@@ -48,7 +53,19 @@ class ActualCostLedgerService:
         require_strict_int(amount_micros, "amount_micros")
         require_strict_int(input_tokens, "input_tokens")
         require_strict_int(output_tokens, "output_tokens")
-        if amount_micros < 0 or input_tokens < 0 or output_tokens < 0:
+        require_strict_int(thoughts_tokens, "thoughts_tokens")
+        computed_total = (
+            input_tokens + output_tokens + thoughts_tokens
+            if total_tokens is None
+            else require_strict_int(total_tokens, "total_tokens")
+        )
+        if (
+            amount_micros < 0
+            or input_tokens < 0
+            or output_tokens < 0
+            or thoughts_tokens < 0
+            or computed_total < 0
+        ):
             raise ValidationError("Cost and token usage values must be non-negative integers")
         if currency != "USD":
             raise ValidationError("Only USD actual cost accounting is supported in MVP")
@@ -77,14 +94,16 @@ class ActualCostLedgerService:
 
         entry_id = new_id("cost")
         ts = utc_now_iso()
+        effective_model_version = model_version or model
         with self.db.transaction() as conn:
             conn.execute(
                 """
                 INSERT INTO actual_cost_entries (
                     id, workspace_id, task_id, run_id, provider, model, execution_mode,
                     operation, input_tokens, output_tokens, currency, amount_micros,
-                    pricing_verified, approval_id, recorded_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    pricing_verified, approval_id, recorded_at,
+                    model_version, thoughts_tokens, total_tokens, billing_tier, response_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     entry_id,
@@ -102,6 +121,11 @@ class ActualCostLedgerService:
                     1 if pricing_verified else 0,
                     approval_id,
                     ts,
+                    effective_model_version,
+                    thoughts_tokens,
+                    computed_total,
+                    billing_tier,
+                    response_id,
                 ),
             )
 
@@ -117,10 +141,17 @@ class ActualCostLedgerService:
                 "entry_id": entry_id,
                 "provider": provider,
                 "model": model,
+                "model_version": effective_model_version,
                 "execution_mode": str(execution_mode),
+                "billing_tier": billing_tier,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "thoughts_tokens": thoughts_tokens,
+                "total_tokens": computed_total,
                 "currency": currency,
                 "amount_micros": amount_micros,
                 "pricing_verified": pricing_verified,
+                "response_id": response_id,
             },
         )
         return entry_id
@@ -135,6 +166,37 @@ class ActualCostLedgerService:
             (workspace_id,),
         ).fetchone()
         return int(row["total"]) if row is not None else 0
+
+    def token_usage_summary(self, workspace_id: str) -> dict[str, int]:
+        """Return aggregate token consumption recorded separately from virtual credits."""
+        row = self.db.connection.execute(
+            """
+            SELECT
+                COALESCE(SUM(input_tokens), 0) AS input_tokens,
+                COALESCE(SUM(output_tokens), 0) AS output_tokens,
+                COALESCE(SUM(thoughts_tokens), 0) AS thoughts_tokens,
+                COALESCE(SUM(total_tokens), 0) AS total_tokens,
+                COUNT(*) AS run_count
+            FROM actual_cost_entries
+            WHERE workspace_id = ?;
+            """,
+            (workspace_id,),
+        ).fetchone()
+        if row is None:
+            return {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "thoughts_tokens": 0,
+                "total_tokens": 0,
+                "run_count": 0,
+            }
+        return {
+            "input_tokens": int(row["input_tokens"]),
+            "output_tokens": int(row["output_tokens"]),
+            "thoughts_tokens": int(row["thoughts_tokens"]),
+            "total_tokens": int(row["total_tokens"]),
+            "run_count": int(row["run_count"]),
+        }
 
     def list_entries(self, workspace_id: str) -> list[dict[str, Any]]:
         rows = self.db.connection.execute(

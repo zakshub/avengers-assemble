@@ -500,11 +500,11 @@ def test_at08_and_at09_expired_revoked_approvals_and_zero_spend_guard(tmp_path: 
             actor=owner, approval_id=revoked.id, reason="Revoked"
         )
 
-        # Register an allowlisted paid route to prove PolicyEngine + SpendGuard block it
+        # Register an allowlisted paid Gemini route to prove PolicyEngine + SpendGuard block it
         platform.gateway.allow_route(
             RoutePolicy(
-                provider="openai",
-                model="gpt-5",
+                provider="gemini",
+                model="gemini-4-carbon",
                 execution_mode=ExecutionMode.LIVE_PROVIDER,
                 estimated_cost_micros=5_000,
                 pricing_verified=True,
@@ -521,8 +521,8 @@ def test_at08_and_at09_expired_revoked_approvals_and_zero_spend_guard(tmp_path: 
                         role_id="market_researcher",
                         operation="paid_test",
                         payload={},
-                        provider="openai",
-                        model="gpt-5",
+                        provider="gemini",
+                        model="gemini-4-carbon",
                         execution_mode=ExecutionMode.LIVE_PROVIDER,
                         approval_id=bad_appr,
                     ),
@@ -531,8 +531,8 @@ def test_at08_and_at09_expired_revoked_approvals_and_zero_spend_guard(tmp_path: 
         # Unverified pricing route always fails closed with SpendViolationError
         platform.gateway.allow_route(
             RoutePolicy(
-                provider="openai",
-                model="gpt-unpriced",
+                provider="gemini",
+                model="gemini-unpriced",
                 execution_mode=ExecutionMode.LIVE_PROVIDER,
                 estimated_cost_micros=0,
                 pricing_verified=False,
@@ -547,8 +547,8 @@ def test_at08_and_at09_expired_revoked_approvals_and_zero_spend_guard(tmp_path: 
                     role_id="market_researcher",
                     operation="unpriced_test",
                     payload={},
-                    provider="openai",
-                    model="gpt-unpriced",
+                    provider="gemini",
+                    model="gemini-unpriced",
                     execution_mode=ExecutionMode.LIVE_PROVIDER,
                 ),
             )

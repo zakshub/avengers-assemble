@@ -40,6 +40,28 @@
   - Clarify `zakshub/agent48` visibility/retirement (`HTTP 403`).
   - Save 1-minute Web UI view grouping/sorting on Project `#4` (`Roadmap` → Group by `Phase`, `Backlog` → Sort by `Priority`) to close Issue `#11`.
 
+### 2026-12-14 — Session 3: Milestone M6 Exclusive Google Gemini API Integration & Live 4-Agent Verification (`#35`)
+
+- **Owner Mandate:** Integrate **Google Gemini API** (Google AI Studio, Free Tier `$0.00` only) as the exclusive live AI provider for all 4 existing MVP agents (`orchestrator`, `market_researcher`, `specialist_analyst`, `fact_checker`), with strict financial safety, zero other AI providers, zero silent mock fallback, and real live integration verification.
+- **Completed & Verified:**
+  1. **Official Model Catalog & Financial Safety (`implemented & verified`):** Verified Google AI Studio official model catalog (Dec 2026) and live `GET /v1beta/openai/models` availability. Deprecated `gemini-2.5-flash` and paid-only models (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`) are blocked by default on Free Tier. Documented that consumer **Google AI Pro** subscription and **Gemini API** billing are separate systems. Added gitignored `.env.example` template and `src/avengers/gateway/gemini.py`.
+  2. **Exclusive Gemini Provider Lock & Telemetry (`implemented & tested`):** Added SQLite Migration v3 (`0003_gemini_telemetry_columns` for `model_version`, `thoughts_tokens`, `total_tokens`, `billing_tier`, `response_id`), `exclusive_live_provider="gemini"` hard lock in `ModelGateway` (blocking OpenAI/Anthropic/OpenRouter registration, allowlisting, and dispatch), `_SecretValue` traceback masking, 8 typed `ProviderError` classes (`ProviderAuthError`, `ProviderRateLimitError`, `ProviderQuotaExhaustedError`, `ProviderUnavailableError`, `ProviderNetworkError`, `ProviderTimeoutError`, `ProviderMalformedResponseError`), bounded transient `HTTP 503` retry on the same Gemini model only, and both native `:generateContent` (`x-goog-api-key`) and official Google Bearer endpoint (`generativelanguage.googleapis.com/v1beta/openai/chat/completions`) support strictly on Google's host.
+  3. **All 4 Independent MVP Agents Wired to Gemini (`implemented & live-tested`):**
+     - `orchestrator` → `gemini-4-hydrogen` (`AVENGERS_GEMINI_MODEL_ORCHESTRATOR`)
+     - `market_researcher` → `gemini-3.5-flash-lite` (`AVENGERS_GEMINI_MODEL_RESEARCHER`)
+     - `specialist_analyst` → `gemini-4-hydrogen` (`AVENGERS_GEMINI_MODEL_ANALYST`)
+     - `fact_checker` → `gemini-4-hydrogen` (`AVENGERS_GEMINI_MODEL_FACT_CHECKER`)
+     Each agent executes with its own role system prompt, strict JSON schema/citation validation, cryptographic fact-check guard, visible `block_task` (on quota exhaustion → `human_owner`) / `fail_task` (other provider errors) without silent fallback, CLI commands (`gemini-status`, `run-gemini`), API `/health` & `/summary` provider telemetry, and Control Center UI backend selector + token columns.
+  4. **Real Live 4-Agent Verification (`tested`):**
+     - CLI `run-gemini` + `audit-verify` passed end-to-end across all 4 agents (`verdict = pass`, `5,726` input / `1,711` output / `1,322` thoughts / `8,759` total tokens, `0` micro-USD / `$0.00` Free Tier, virtual trial balance `0`, `54` SHA-256 hash-verified audit events).
+     - Full verification suite (`ruff format --check`, `ruff check`, `mypy src/avengers` strict across 39 files, `compileall`, and `AVENGERS_RUN_LIVE_GEMINI_TESTS=1 PYTHONPATH=src pytest -v --tb=short`) passed **38/38 tests** in `49.55s` (36 offline + 2 live Gemini API tests).
+     - Secret audit confirmed zero API key exposure in source code, Git history, audit events, API/dashboard payloads, or test output.
+- **Actual Spend:** `$0.00` (`0` micro-USD; Google Cloud Billing NOT activated).
+- **Remaining Owner-Only Actions:**
+  - Confirm constitution & scope on Issue `#1` (`Owner: Human`, intentionally left open).
+  - Clarify `zakshub/agent48` visibility/retirement (`HTTP 403`).
+  - Save 1-minute Web UI view grouping/sorting on Project `#4` (`Roadmap` → Group by `Phase`, `Backlog` → Sort by `Priority`) to close Issue `#11`.
+
 ---
 
 ## Technical Debt & Deferred Items Register
@@ -47,6 +69,6 @@
 | ID | Item | Rationale for Deferral | Target Phase |
 |---|---|---|---|
 | `TD-01` | PostgreSQL + multi-worker queue adapter | SQLite WAL satisfies single-node MVP with `$0` ops cost; clean repository boundary enables swap | Phase 8 |
-| `TD-02` | Live LLM provider adapters (OpenAI / Anthropic / Gemini) | Blocked by `$0.00` budget policy until owner approves credentials & Tier 2 budget caps; `ModelGateway` contract & fail-closed guard implemented in M2 | Phase 7/8 |
+| `TD-02` | Paid Gemini tier / multi-provider comparison (GPT / Claude / OpenRouter) | Google Gemini Free Tier (`$0.00`) is live-verified in M6 (`#35`); non-Gemini providers remain hard-blocked and paid Gemini models remain disabled until explicit owner authorization | Owner approval gate |
 | `TD-03` | Deferred roles (`operations_manager`, dedicated `seo_strategist`, `editorial_strategist`, `analytics_agent`) | Constitution & `#2` forbid implementing all 8 roles before validating 4-role core loop | Phase 8 |
 | `TD-04` | Web UI view grouping (`Roadmap` by `Phase`) and sorting (`Backlog` by `Priority`) on Project `#4` | GitHub Projects V2 GraphQL API `ProjectV2ViewConfigurationInput` only accepts `visibleFieldIds` | Owner 1-min Web UI click |

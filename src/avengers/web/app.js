@@ -85,6 +85,14 @@ async function refreshHealth() {
     const hb = document.getElementById("healthBadge");
     hb.textContent = `Control Plane OK · Schema v${h.schema_version}`;
     hb.className = "badge badge-ok";
+    const pb = document.getElementById("providerBadge");
+    if (pb && h.ai_provider) {
+      const configured = Boolean(h.ai_provider.api_key_configured);
+      pb.textContent = configured
+        ? `Gemini Only · Key Ready (${h.ai_provider.billing_tier})`
+        : `Gemini Only · Key Not Set (${h.ai_provider.billing_tier})`;
+      pb.className = configured ? "badge badge-ok" : "badge badge-warn";
+    }
     const cb = document.getElementById("chainBadge");
     cb.textContent = h.audit_chain_valid ? "Audit Chain: SHA-256 Verified" : "Audit Chain: BROKEN";
     cb.className = h.audit_chain_valid ? "badge badge-ok" : "badge badge-danger";
@@ -135,9 +143,10 @@ async function loadSummary(wsId) {
   document.getElementById("kpiTrialBalance").textContent =
     `Trial balance: ${data.virtual_trial_balance} cr (must equal 0)`;
 
+  const tok = data.token_usage || {};
   document.getElementById("kpiActualUsd").textContent = formatMicrosUsd(data.actual_cost_micros);
   document.getElementById("kpiActualMicros").textContent =
-    `${data.actual_cost_micros} micro-USD · ${data.actual_cost_entries.length} recorded run(s)`;
+    `${data.actual_cost_micros} micro-USD · ${tok.total_tokens ?? 0} tokens · ${data.actual_cost_entries.length} run(s)`;
 
   document.getElementById("kpiTasks").textContent = `${data.task_count} task(s)`;
   document.getElementById("kpiAuditCount").textContent =
@@ -151,9 +160,13 @@ async function loadSummary(wsId) {
         .map((t) => {
           const extraNote = t.correction_criteria
             ? `<div class="muted" style="color:var(--crimson);">Correction: ${escapeHtml(t.correction_criteria.join("; "))}</div>`
-            : t.output && t.output.verdict
-              ? `<div class="muted">Fact-Check Verdict: ${stateBadge(t.output.verdict)}</div>`
-              : "";
+            : t.failure_reason
+              ? `<div class="muted" style="color:var(--crimson);">Failure: ${escapeHtml(t.failure_reason)}</div>`
+              : t.blocker_reason
+                ? `<div class="muted" style="color:var(--amber);">Blocked: ${escapeHtml(t.blocker_reason)}</div>`
+                : t.output && t.output.verdict
+                  ? `<div class="muted">Fact-Check Verdict: ${stateBadge(t.output.verdict)}</div>`
+                  : "";
           return `<tr>
             <td>
               <strong>${escapeHtml(t.title)}</strong>
@@ -191,20 +204,21 @@ async function loadSummary(wsId) {
         .join("")
     : `<tr><td colspan="2" class="muted">No virtual accounts initialized yet. Allocate virtual credits above.</td></tr>`;
 
-  // Actual Cost table
+  // Actual Cost & Token table
   const aBody = document.getElementById("actualCostBody");
   const costEntries = data.actual_cost_entries || [];
   aBody.innerHTML = costEntries.length
     ? costEntries
         .map(
           (c) => `<tr>
-            <td class="mono">${escapeHtml(c.provider)}/${escapeHtml(c.model)}</td>
-            <td class="mono">${escapeHtml(c.execution_mode)}</td>
+            <td class="mono">${escapeHtml(c.provider)}/${escapeHtml(c.model_version || c.model)}</td>
+            <td class="mono">${escapeHtml(c.billing_tier || c.execution_mode)}</td>
+            <td class="num mono">${escapeHtml(c.input_tokens ?? 0)} / ${escapeHtml(c.output_tokens ?? 0)}</td>
             <td class="num mono">${escapeHtml(c.amount_micros)}</td>
           </tr>`
         )
         .join("")
-    : `<tr><td colspan="3" class="muted">No actual expenditure entries recorded ($0.00).</td></tr>`;
+    : `<tr><td colspan="4" class="muted">No actual expenditure entries recorded ($0.00).</td></tr>`;
 
   // Evidence table with explicit 3-stage Promote to Memory gate
   const eBody = document.getElementById("evidenceBody");
@@ -432,6 +446,8 @@ document.getElementById("newGoalForm").addEventListener("submit", async (e) => {
     showBanner("Create or select a workspace first.", "danger");
     return;
   }
+  const backendEl = document.getElementById("executionBackendSelect");
+  const executionBackend = backendEl ? backendEl.value : "deterministic_local";
   try {
     const res = await apiFetch(`/api/v1/workspaces/${encodeURIComponent(activeWorkspaceId)}/goals`, {
       method: "POST",
@@ -440,12 +456,15 @@ document.getElementById("newGoalForm").addEventListener("submit", async (e) => {
         title: document.getElementById("goalTitleInput").value.trim(),
         objective: document.getElementById("goalObjInput").value.trim(),
         bounty_per_task: Number(document.getElementById("goalBountyInput").value),
+        execution_backend: executionBackend,
       }),
     });
     document.getElementById("newGoalForm").classList.add("hidden");
     document.getElementById("newGoalForm").reset();
     document.getElementById("goalBountyInput").value = "50";
-    showBanner(`Goal '${res.goal.title}' proposed with ${res.tasks.length} bounded tasks.`);
+    showBanner(
+      `Goal '${res.goal.title}' proposed with ${res.tasks.length} bounded tasks (${executionBackend}).`
+    );
     await loadSummary(activeWorkspaceId);
   } catch (err) {
     showBanner(`Goal creation failed: ${err.message}`, "danger");
@@ -490,13 +509,16 @@ document.getElementById("tasksBody").addEventListener("click", async (e) => {
     document.getElementById("rejectCriteriaInput").focus();
     return;
   }
+  const backendEl = document.getElementById("executionBackendSelect");
+  const reqPayload =
+    action === "run" && backendEl ? { execution_backend: backendEl.value } : {};
   try {
     const res = await apiFetch(
       `/api/v1/workspaces/${encodeURIComponent(activeWorkspaceId)}/tasks/${encodeURIComponent(taskId)}/${action}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify(reqPayload),
       }
     );
     showBanner(`Task ${taskId} → '${res.task.state}'.`);

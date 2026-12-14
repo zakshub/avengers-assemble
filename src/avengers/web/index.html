@@ -17,6 +17,7 @@
     </div>
     <div class="topbar-status">
       <span id="healthBadge" class="badge badge-neutral">Checking health…</span>
+      <span id="providerBadge" class="badge badge-neutral">AI Provider: —</span>
       <span id="chainBadge" class="badge badge-neutral">Audit Chain: —</span>
       <span class="badge badge-cost">Actual Spend Cap: $0.00 Default</span>
     </div>
@@ -126,7 +127,7 @@
             <span class="pill-usd">REAL USD</span>
           </div>
           <div id="kpiActualUsd" class="kpi-value mono">$0.0000</div>
-          <div id="kpiActualMicros" class="kpi-meta mono">0 micro-USD · Live providers disconnected</div>
+          <div id="kpiActualMicros" class="kpi-meta mono">0 micro-USD · Gemini Free Tier ($0.00)</div>
         </article>
         <article class="card kpi-card">
           <div class="kpi-label">Tasks &amp; Audit Integrity</div>
@@ -148,9 +149,16 @@
         <div class="card-head">
           <div>
             <h3>Bounded Task Lifecycle</h3>
-            <span class="muted">Separation of duties enforced (<code>reviewer != owner</code>) · OS Subprocess Sandbox (<code>TB-2</code>)</span>
+            <span class="muted">Separation of duties enforced (<code>reviewer != owner</code>) · OS Sandbox (<code>TB-2</code>) &amp; Exclusive Google Gemini API</span>
           </div>
-          <button type="button" id="toggleNewGoalBtn" class="btn btn-primary">+ New Research Goal</button>
+          <div class="toolbar-right">
+            <label for="executionBackendSelect" class="sr-only">Execution Backend</label>
+            <select id="executionBackendSelect" class="select" style="min-width:210px;">
+              <option value="deterministic_local">Local Sandbox (Offline $0.00)</option>
+              <option value="gemini">Google Gemini API (Free Tier $0.00)</option>
+            </select>
+            <button type="button" id="toggleNewGoalBtn" class="btn btn-primary">+ New Research Goal</button>
+          </div>
         </div>
 
         <form id="newGoalForm" class="subpanel form-grid hidden">
@@ -224,14 +232,14 @@
           </div>
           <div>
             <div class="card-head">
-              <h3>Actual Cost Ledger</h3>
+              <h3>Actual Cost &amp; Token Ledger</h3>
               <span class="pill-usd">SEPARATE REAL EXPENDITURE</span>
             </div>
-            <p class="muted">Physically separated micro-USD log. Never mixed with virtual credits.</p>
+            <p class="muted">Physically separated micro-USD &amp; Gemini token log. Never mixed with virtual credits.</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Provider / Model</th><th>Mode</th><th class="num">Cost (micro-USD)</th></tr>
+                  <tr><th>Provider / Model</th><th>Tier / Mode</th><th class="num">Tokens (In/Out)</th><th class="num">Cost (micro-USD)</th></tr>
                 </thead>
                 <tbody id="actualCostBody"></tbody>
               </table>
