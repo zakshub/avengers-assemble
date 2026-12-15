@@ -62,6 +62,18 @@
   - Clarify `zakshub/agent48` visibility/retirement (`HTTP 403`).
   - Save 1-minute Web UI view grouping/sorting on Project `#4` (`Roadmap` → Group by `Phase`, `Backlog` → Sort by `Priority`) to close Issue `#11`.
 
+### 2026-12-15 — Session 4: Milestone M7 / Phase 9 First Real Business Pilot (Marvel SEO, `#37`)
+
+- **Owner Mandate:** Move Avengers Assemble from technical development into its first real business operation — a complete Marvel SEO research project using ONLY the 4 existing MVP agents on Google Gemini API Free Tier (`$0.00`), with live website sources, competitor/keyword/intent analysis, independent fact-checking with revision support, Manager report compilation, and explicit Human Owner review gate (no auto-publishing, no public deployment, Project `#2` untouched).
+- **Completed & Verified:**
+  1. **Live Verified Marvel Web Sources Collected (`2026-12-15`):** Gathered 6 real, current websites covering *Avengers: Doomsday* (World Premiere Dec 14, 2026; US theatrical release Dec 18, 2026): Marvel.com (`2026-12-08`), Disney+ Explore (`2026-12-01`), GamesRadar+ (`2026-12-11`), The Direct (`2026-12-14`), TheWrap (`2026-12-14`), and Road to Doomsday (`2026-12-15`).
+  2. **Phase 9 Pilot Engine & Governance Hardening (`implemented & tested`):** Added `src/avengers/pilot.py` (`run_marvel_seo_pilot`, `render_marvel_seo_pilot_markdown`), `SEO_ANALYST_SYSTEM_INSTRUCTION` & `MANAGER_REPORT_SYSTEM_INSTRUCTION` in `src/avengers/gateway/gemini.py`, `run_orchestrator_report()` in `src/avengers/agents/runtime.py`, `audit.fact_check` pre-settlement dependency auditing in `src/avengers/orchestrator/engine.py`, `run-seo-pilot` CLI command, and offline revision-loop verification in `tests/test_phase9_seo_pilot.py`.
+  3. **Live 4-Agent Gemini Execution (`tested`, `$0.00` Free Tier):**
+     - Initial attempt on `gemini-4-hydrogen` caught live Free-Tier `HTTP 503` / 90s timeout cleanly (`ProviderTimeoutError`, zero silent fallback).
+     - Executed complete 6-step pilot via documented per-role env overrides on verified Free-Tier `gemini-3.5-flash-lite` (Orchestrator, Researcher, Analyst) and `gemini-3.1-flash-lite` (independent Fact Checker): 5 real Gemini API calls (`17,000` input / `3,903` output / `135` thoughts / `21,038` total tokens), Fact Checker verdict `pass` (`3/3` claims supported), virtual credit trial balance `0`, actual spend `$0.00` (`0` micro-USD), SHA-256 audit chain `valid = true` (`63` events).
+     - Generated human-reviewable business deliverable: `docs/reports/PHASE9-MARVEL-SEO-PILOT-REPORT.md` (`human_approval_status = pending_owner_review`, `auto_publish_blocked = true`).
+- **Actual Spend:** `$0.00` (`0` micro-USD; Google Cloud Billing NOT activated).
+
 ---
 
 ## Technical Debt & Deferred Items Register
