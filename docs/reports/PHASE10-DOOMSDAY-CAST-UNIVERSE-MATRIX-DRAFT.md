@@ -69,7 +69,7 @@ The matrix below uses Disney for the actor-level cast confirmation and the Los A
 | Joaquin Torres / Falcon | Danny Ramirez | Other allies | MCU | LA Times role listing; Disney cast. High |
 | Cassie Lang | Kathryn Newton | Other allies | MCU | LA Times role listing; Disney cast. High |
 | Kate Bishop | Hailee Steinfeld | Other allies | MCU | LA Times role listing; Disney cast. High |
-| Kamala Khan / Ms. Marvel | Iman Vellani | Other allies | MCU | LA Times role listing; Disney cast listing requires final cross-check on current movie page. High for role listing; cast page snapshot may vary |
+| Kamala Khan / Ms. Marvel | Iman Vellani | Other allies | MCU | LA Times role listing. Iman Vellani is not present in the Disney movie-page cast snapshot checked on 15 December 2026; treat role identification as secondary-reported until official cast confirmation is found. Medium |
 
 ### Characters or groups whose individual identities remain unclear
 
