@@ -356,8 +356,11 @@ class OrchestratorService:
         current = TaskState(task["state"])
         self._assert_transition(current, TaskState.ASSIGNED)
 
-        # Verify all dependencies are accepted or closed
-        unmet = self._unmet_dependencies(task_id)
+        # Verify all dependencies are satisfied (audit.fact_check may audit submitted outputs
+        # before human acceptance so rejected analyses never settle bounties prematurely).
+        unmet = self._unmet_dependencies(
+            task_id, allow_submitted=(str(task["task_type"]) == "audit.fact_check")
+        )
         if unmet:
             raise ValidationError(f"Task '{task_id}' has unmet dependencies: {unmet}")
 
@@ -827,7 +830,7 @@ class OrchestratorService:
         ).fetchall()
         return [str(r["depends_on_task_id"]) for r in rows]
 
-    def _unmet_dependencies(self, task_id: str) -> list[str]:
+    def _unmet_dependencies(self, task_id: str, *, allow_submitted: bool = False) -> list[str]:
         rows = self.db.connection.execute(
             """
             SELECT d.depends_on_task_id, t.state
@@ -837,11 +840,10 @@ class OrchestratorService:
             """,
             (task_id,),
         ).fetchall()
-        return [
-            str(r["depends_on_task_id"])
-            for r in rows
-            if str(r["state"]) not in {str(TaskState.ACCEPTED), str(TaskState.CLOSED)}
-        ]
+        ready_states = {str(TaskState.ACCEPTED), str(TaskState.CLOSED)}
+        if allow_submitted:
+            ready_states.update({str(TaskState.SUBMITTED), str(TaskState.REVIEW)})
+        return [str(r["depends_on_task_id"]) for r in rows if str(r["state"]) not in ready_states]
 
     @staticmethod
     def _assert_transition(current: TaskState, target: TaskState) -> None:

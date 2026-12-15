@@ -47,6 +47,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     gem_run.add_argument("--slug", default="marvel-gemini-live")
     gem_run.add_argument("--domain", default="marvel_media")
+    pilot_run = sub.add_parser(
+        "run-seo-pilot",
+        help="Run Phase 9 Marvel SEO Business Pilot across all 4 MVP agents (Gemini Free Tier)",
+    )
+    pilot_run.add_argument("--slug", default="marvel-seo-pilot-phase9")
+    pilot_run.add_argument("--backend", default="gemini", choices=["gemini", "deterministic_local"])
+    pilot_run.add_argument(
+        "--report-out",
+        default="",
+        help="Optional Markdown file path to write the compiled Marvel SEO pilot report",
+    )
     sub.add_parser(
         "eval-suite",
         help="Run N=5 multi-workspace evaluation across Marvel and B2B SaaS workspaces ($0.00)",
@@ -132,6 +143,30 @@ def main(argv: list[str] | None = None) -> int:
                     owner,
                     workspace_slug=args.slug,
                     domain_profile=args.domain,
+                )
+            except Exception as exc:
+                _emit(
+                    {
+                        "status": "failed",
+                        "error_type": type(exc).__name__,
+                        "error": str(redact_secrets(str(exc))),
+                    }
+                )
+                return 2
+            _emit(result)
+            return 0
+
+        if args.command == "run-seo-pilot":
+            from avengers.pilot import run_marvel_seo_pilot
+
+            try:
+                report_path = Path(args.report_out) if args.report_out else None
+                result = run_marvel_seo_pilot(
+                    platform,
+                    owner,
+                    workspace_slug=args.slug,
+                    execution_backend=args.backend,
+                    report_output_path=report_path,
                 )
             except Exception as exc:
                 _emit(

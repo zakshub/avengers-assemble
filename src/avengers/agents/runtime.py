@@ -517,6 +517,8 @@ class IsolatedAgentRuntime:
         manual_output: dict[str, Any] | None = None,
         is_synthetic: bool = False,
         execution_backend: str = "deterministic_local",
+        system_instruction_override: str | None = None,
+        extra_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Execute assigned `analysis.synthesize` task from stored evidence or manual JSON."""
         _ = build_scrubbed_agent_env({"AVENGERS_ROLE": "specialist_analyst"})
@@ -528,6 +530,11 @@ class IsolatedAgentRuntime:
         provider, model_id, exec_mode, sys_inst = self._resolve_route(
             role_id="specialist_analyst", execution_backend=execution_backend
         )
+        effective_sys_inst = (
+            system_instruction_override
+            if (execution_backend == EXCLUSIVE_LIVE_PROVIDER and system_instruction_override)
+            else sys_inst
+        )
         self.orchestrator.start_task(actor=agent, workspace_id=workspace_id, task_id=task_id)
 
         try:
@@ -538,6 +545,9 @@ class IsolatedAgentRuntime:
                     self.evidence.get_evidence(workspace_id, eid, actor=agent)
                     for eid in evidence_ids
                 ]
+                payload: dict[str, Any] = {"stored_evidence": stored}
+                if extra_context:
+                    payload.update(extra_context)
                 resp = self.gateway.dispatch(
                     actor=agent,
                     request=ModelRequest(
@@ -545,12 +555,12 @@ class IsolatedAgentRuntime:
                         task_id=task_id,
                         role_id="specialist_analyst",
                         operation="analysis.synthesize",
-                        payload={"stored_evidence": stored},
+                        payload=payload,
                         provider=provider,
                         model=model_id,
                         execution_mode=exec_mode,
                         is_synthetic=is_synthetic,
-                        system_instruction=sys_inst,
+                        system_instruction=effective_sys_inst,
                     ),
                 )
                 output = dict(resp.output)
@@ -571,6 +581,128 @@ class IsolatedAgentRuntime:
             output=output,
             idempotency_key=idempotency_key,
         )
+
+    def run_orchestrator_report(
+        self,
+        *,
+        workspace_id: str,
+        goal_id: str,
+        topic: str,
+        verified_sources: list[dict[str, Any]],
+        accepted_analysis: dict[str, Any],
+        fact_check_report: dict[str, Any],
+        execution_backend: str = "gemini",
+        is_synthetic: bool = False,
+    ) -> dict[str, Any]:
+        """Have the Manager / Orchestrator compile the final report for human owner review."""
+        from avengers.gateway.gemini import MANAGER_REPORT_SYSTEM_INSTRUCTION
+
+        _ = build_scrubbed_agent_env({"AVENGERS_ROLE": "orchestrator"})
+        orch = Actor(
+            actor_type=ActorType.ORCHESTRATOR,
+            actor_id="agent:orchestrator",
+            role_id="orchestrator",
+        )
+        provider, model_id, exec_mode, _ = self._resolve_route(
+            role_id="orchestrator", execution_backend=execution_backend
+        )
+        if execution_backend == "deterministic_local":
+            report: dict[str, Any] = {
+                "report_title": f"Executive SEO Research Report: {topic}",
+                "topic": topic,
+                "executive_summary": (
+                    f"Compiled local report for '{topic}' from {len(verified_sources)} stored "
+                    f"sources with fact-check verdict '{fact_check_report.get('verdict')}'."
+                ),
+                "key_verified_insights": [
+                    {
+                        "insight": str(f.get("statement", "")),
+                        "evidence_ids": list(f.get("evidence_ids", [])),
+                    }
+                    for f in accepted_analysis.get("findings", [])[:5]
+                ],
+                "competitor_takeaways": [
+                    f"{c.get('publisher', 'Competitor')}: {', '.join(c.get('content_gaps', []))}"
+                    for c in accepted_analysis.get("competitor_analysis", [])
+                ],
+                "top_seo_priorities": [
+                    {
+                        "rank": int(o.get("rank", idx + 1)),
+                        "title": str(o.get("title", "")),
+                        "why_now": str(o.get("rationale", "")),
+                        "target_intent": str(o.get("search_intent", "INFORMATIONAL")),
+                    }
+                    for idx, o in enumerate(accepted_analysis.get("opportunities", [])[:5])
+                ],
+                "fact_check_outcome_summary": (
+                    f"Fact Checker verdict: {fact_check_report.get('verdict')}."
+                ),
+                "limitations_and_risks": list(accepted_analysis.get("assumptions", [])),
+                "recommended_next_steps_for_owner": [
+                    "Review and approve this report before any editorial production or publishing."
+                ],
+                "human_approval_required": True,
+                "auto_publish_blocked": True,
+            }
+            return {
+                "goal_id": goal_id,
+                "report": report,
+                "model_telemetry": {
+                    "provider": provider,
+                    "model": model_id,
+                    "model_version": model_id,
+                    "execution_mode": str(exec_mode),
+                    "billing_tier": "local",
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "thoughts_tokens": 0,
+                    "total_tokens": 0,
+                    "actual_cost_micros": 0,
+                    "latency_ms": 0,
+                    "response_id": None,
+                },
+            }
+
+        resp = self.gateway.dispatch(
+            actor=orch,
+            request=ModelRequest(
+                workspace_id=workspace_id,
+                task_id=None,
+                role_id="orchestrator",
+                operation="report.compile",
+                payload={
+                    "goal_id": goal_id,
+                    "topic": topic,
+                    "verified_sources": verified_sources,
+                    "accepted_analysis": accepted_analysis,
+                    "fact_check_report": fact_check_report,
+                },
+                provider=provider,
+                model=model_id,
+                execution_mode=exec_mode,
+                is_synthetic=is_synthetic,
+                system_instruction=MANAGER_REPORT_SYSTEM_INSTRUCTION,
+            ),
+        )
+        compiled = dict(resp.output)
+        for req_key in (
+            "report_title",
+            "executive_summary",
+            "top_seo_priorities",
+            "fact_check_outcome_summary",
+        ):
+            if req_key not in compiled:
+                raise ProviderMalformedResponseError(
+                    f"Orchestrator compiled report missing required field '{req_key}'",
+                    provider=provider,
+                )
+        compiled["human_approval_required"] = True
+        compiled["auto_publish_blocked"] = True
+        return {
+            "goal_id": goal_id,
+            "report": compiled,
+            "model_telemetry": _response_telemetry(resp),
+        }
 
     def run_fact_checker(
         self,
