@@ -1,0 +1,1594 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "doomsday-cast-matrix",
+  "title": "Avengers: Doomsday Cast and Characters: Confirmed Actors, Teams and Franchise Origins",
+  "subtitle": "Explore verified Avengers: Doomsday cast records grouped by team and Marvel film continuity. Actor confirmation, character identity, and universe classification are kept strictly separate so rumours and fan theories are never presented as canon.",
+  "last_reviewed": "2026-12-15",
+  "storage_policy": "in_memory_only",
+  "editorial_note": "Both Marvel.com (8 Dec 2026) and Disney+ Explore (1-2 Dec 2026) confirm that heroes from three distinct universes collide in Avengers: Doomsday, without assigning numbered Earth designations to every character. Numbered Earth labels remain null until an authoritative primary source confirms them for this film.",
+  "cast_count_audit": {
+    "studio_complete_total_published": false,
+    "verified_dataset_records": 34,
+    "audit_date": "2026-12-15",
+    "headline_notice": "Marvel Studios has not published a single official final cast count. This matrix compiles 34 verified records across three official first-party milestones rather than adopting unverified secondary totals.",
+    "milestones": [
+      {
+        "milestone_id": "disney_plus_cast_guide",
+        "label": "Disney+ Explore Cast & Characters Guide",
+        "published_date": "2026-12-02",
+        "accessed_date": "2026-12-15",
+        "named_cast_count": 31,
+        "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+        "detail": "Lists 31 named actors and roles across Avengers, Fantastic Four, X-Men, New Avengers, Wakanda, Namor/Namora, and returning allies."
+      },
+      {
+        "milestone_id": "marvel_com_everything_to_know",
+        "label": "Marvel.com Everything to Know Guide",
+        "published_date": "2026-12-08",
+        "accessed_date": "2026-12-15",
+        "named_cast_count": 33,
+        "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+        "detail": "Includes all 31 Disney+ Explore names plus Hailee Steinfeld (Kate Bishop) and Alex Livinalli (Attuma)."
+      },
+      {
+        "milestone_id": "podcast_chair_spokesperson_vellani",
+        "label": "Countdown Podcast Finale + Disney Spokesperson Confirmation",
+        "published_date": "2026-12-11",
+        "accessed_date": "2026-12-15",
+        "named_cast_count": 1,
+        "url": "https://www.cbc.ca/news/entertainment/iman-vellani-avengers-doomsday-9.7456463",
+        "detail": "Adds Iman Vellani following the 10 Dec 2026 Countdown Podcast director's chair reveal, confirmed on 11 Dec 2026 by a Disney spokesperson to CBC News (extent of role unannounced)."
+      }
+    ]
+  },
+  "facets": {
+    "teams": [
+      { "id": "central_antagonist", "label": "Central Antagonist (Latveria)" },
+      { "id": "avengers", "label": "The Avengers" },
+      { "id": "fantastic_four", "label": "The Fantastic Four" },
+      { "id": "x_men", "label": "The X-Men" },
+      { "id": "new_avengers", "label": "The New Avengers (Thunderbolts*)" },
+      { "id": "wakanda", "label": "Wakanda" },
+      { "id": "talokan", "label": "Talokan" },
+      { "id": "other_returning_allies", "label": "Other Returning Allies" }
+    ],
+    "franchises": [
+      { "id": "mcu", "label": "MCU" },
+      { "id": "fantastic_four_continuity", "label": "Fantastic Four film continuity (First Steps)" },
+      { "id": "x_men_continuity", "label": "2000s X-Men / Deadpool & Wolverine continuity" },
+      { "id": "cross_franchise_unconfirmed", "label": "Cross-franchise / film universe origin unconfirmed" }
+    ],
+    "confirmation_statuses": [
+      { "id": "official_primary", "label": "Official Primary (Marvel.com / Disney+)" },
+      { "id": "official_spokesperson_confirmed", "label": "Official Spokesperson Confirmed" }
+    ],
+    "character_identity_statuses": [
+      { "id": "named_official", "label": "Named in Official Guide" },
+      { "id": "role_extent_unannounced", "label": "Appearance Confirmed (Role Extent Unannounced)" }
+    ]
+  },
+  "confirmed_cast": [
+    {
+      "record_id": "cast_robert_downey_jr",
+      "display_order": 1,
+      "actor_name": "Robert Downey Jr.",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Victor Von Doom / Doctor Doom",
+        "aliases": ["Doctor Doom", "Victor Von Doom", "Doom"],
+        "identity_note": "Official Disney+ US guide (1 Dec 2026) notes there is no confirmed connection between Tony Stark and Doctor Doom."
+      },
+      "team_affiliation": {
+        "team_id": "central_antagonist",
+        "team_label": "Central Antagonist (Latveria)"
+      },
+      "universe_classification": {
+        "franchise_association": "cross_franchise_unconfirmed",
+        "franchise_label": "Fantastic Four comics mythology; MCU film universe origin unconfirmed",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Official Guide",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday",
+          "published_date": "2026-12-01",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["character_identity", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_chris_evans",
+      "display_order": 2,
+      "actor_name": "Chris Evans",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Steve Rogers",
+        "aliases": ["Steve Rogers"],
+        "identity_note": "Named specifically as Steve Rogers in official Marvel.com and Disney+ Explore cast guides."
+      },
+      "team_affiliation": {
+        "team_id": "avengers",
+        "team_label": "The Avengers"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_chris_hemsworth",
+      "display_order": 3,
+      "actor_name": "Chris Hemsworth",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Thor",
+        "aliases": ["Thor Odinson", "God of Thunder"],
+        "identity_note": "Named as Thor under The Avengers in official Marvel.com and Disney+ guides."
+      },
+      "team_affiliation": {
+        "team_id": "avengers",
+        "team_label": "The Avengers"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_anthony_mackie",
+      "display_order": 4,
+      "actor_name": "Anthony Mackie",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Sam Wilson / Captain America",
+        "aliases": ["Captain America", "Sam Wilson"],
+        "identity_note": "Named as Sam Wilson / Captain America leading The Avengers."
+      },
+      "team_affiliation": {
+        "team_id": "avengers",
+        "team_label": "The Avengers"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_paul_rudd",
+      "display_order": 5,
+      "actor_name": "Paul Rudd",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Scott Lang / Ant-Man",
+        "aliases": ["Ant-Man", "Scott Lang"],
+        "identity_note": "Named as Scott Lang / Ant-Man under The Avengers."
+      },
+      "team_affiliation": {
+        "team_id": "avengers",
+        "team_label": "The Avengers"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_pedro_pascal",
+      "display_order": 6,
+      "actor_name": "Pedro Pascal",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Reed Richards / Mister Fantastic",
+        "aliases": ["Mister Fantastic", "Mr. Fantastic", "Reed Richards"],
+        "identity_note": "Named as Reed Richards / Mister Fantastic under The Fantastic Four."
+      },
+      "team_affiliation": {
+        "team_id": "fantastic_four",
+        "team_label": "The Fantastic Four"
+      },
+      "universe_classification": {
+        "franchise_association": "fantastic_four_continuity",
+        "franchise_label": "Fantastic Four film continuity (First Steps)",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_vanessa_kirby",
+      "display_order": 7,
+      "actor_name": "Vanessa Kirby",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Sue Storm / Invisible Woman",
+        "aliases": ["Invisible Woman", "Sue Storm", "Susan Storm"],
+        "identity_note": "Named as Sue Storm / Invisible Woman under The Fantastic Four."
+      },
+      "team_affiliation": {
+        "team_id": "fantastic_four",
+        "team_label": "The Fantastic Four"
+      },
+      "universe_classification": {
+        "franchise_association": "fantastic_four_continuity",
+        "franchise_label": "Fantastic Four film continuity (First Steps)",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_joseph_quinn",
+      "display_order": 8,
+      "actor_name": "Joseph Quinn",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Johnny Storm / Human Torch",
+        "aliases": ["Human Torch", "Johnny Storm"],
+        "identity_note": "Named as Johnny Storm / Human Torch under The Fantastic Four."
+      },
+      "team_affiliation": {
+        "team_id": "fantastic_four",
+        "team_label": "The Fantastic Four"
+      },
+      "universe_classification": {
+        "franchise_association": "fantastic_four_continuity",
+        "franchise_label": "Fantastic Four film continuity (First Steps)",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_ebon_moss_bachrach",
+      "display_order": 9,
+      "actor_name": "Ebon Moss-Bachrach",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Ben Grimm / The Thing",
+        "aliases": ["The Thing", "Ben Grimm"],
+        "identity_note": "Named as Ben Grimm / The Thing under The Fantastic Four."
+      },
+      "team_affiliation": {
+        "team_id": "fantastic_four",
+        "team_label": "The Fantastic Four"
+      },
+      "universe_classification": {
+        "franchise_association": "fantastic_four_continuity",
+        "franchise_label": "Fantastic Four film continuity (First Steps)",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_patrick_stewart",
+      "display_order": 10,
+      "actor_name": "Patrick Stewart",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Charles Xavier / Professor X",
+        "aliases": ["Professor X", "Charles Xavier"],
+        "identity_note": "Named as Charles Xavier / Professor X under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_ian_mckellen",
+      "display_order": 11,
+      "actor_name": "Ian McKellen",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Erik Lehnsherr / Magneto",
+        "aliases": ["Magneto", "Erik Lehnsherr"],
+        "identity_note": "Named as Erik Lehnsherr / Magneto under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_james_marsden",
+      "display_order": 12,
+      "actor_name": "James Marsden",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Scott Summers / Cyclops",
+        "aliases": ["Cyclops", "Scott Summers"],
+        "identity_note": "Named as Scott Summers / Cyclops under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_kelsey_grammer",
+      "display_order": 13,
+      "actor_name": "Kelsey Grammer",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Hank McCoy / Beast",
+        "aliases": ["Beast", "Hank McCoy"],
+        "identity_note": "Named as Hank McCoy / Beast under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_alan_cumming",
+      "display_order": 14,
+      "actor_name": "Alan Cumming",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Kurt Wagner / Nightcrawler",
+        "aliases": ["Nightcrawler", "Kurt Wagner"],
+        "identity_note": "Named as Kurt Wagner / Nightcrawler under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_rebecca_romijn",
+      "display_order": 15,
+      "actor_name": "Rebecca Romijn",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Raven Darkholme / Mystique",
+        "aliases": ["Mystique", "Raven Darkholme"],
+        "identity_note": "Named as Raven Darkholme / Mystique under The X-Men."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "2000s X-Men film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_channing_tatum",
+      "display_order": 16,
+      "actor_name": "Channing Tatum",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Remy LeBeau / Gambit",
+        "aliases": ["Gambit", "Remy LeBeau"],
+        "identity_note": "Named as Remy LeBeau / Gambit grouped with The X-Men after debuting in Deadpool & Wolverine."
+      },
+      "team_affiliation": {
+        "team_id": "x_men",
+        "team_label": "The X-Men"
+      },
+      "universe_classification": {
+        "franchise_association": "x_men_continuity",
+        "franchise_label": "X-Men / Deadpool & Wolverine film continuity",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_florence_pugh",
+      "display_order": 17,
+      "actor_name": "Florence Pugh",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Yelena Belova",
+        "aliases": ["White Widow", "Yelena"],
+        "identity_note": "Named as Yelena Belova under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_sebastian_stan",
+      "display_order": 18,
+      "actor_name": "Sebastian Stan",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Bucky Barnes / The Winter Soldier",
+        "aliases": ["Winter Soldier", "Bucky Barnes"],
+        "identity_note": "Named as Bucky Barnes / The Winter Soldier under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_wyatt_russell",
+      "display_order": 19,
+      "actor_name": "Wyatt Russell",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "John Walker / U.S. Agent",
+        "aliases": ["U.S. Agent", "US Agent", "John Walker"],
+        "identity_note": "Named as John Walker / U.S. Agent under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_david_harbour",
+      "display_order": 20,
+      "actor_name": "David Harbour",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Alexei Shostakov / Red Guardian",
+        "aliases": ["Red Guardian", "Alexei Shostakov"],
+        "identity_note": "Named as Alexei Shostakov / Red Guardian under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_hannah_john_kamen",
+      "display_order": 21,
+      "actor_name": "Hannah John-Kamen",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Ava Starr / Ghost",
+        "aliases": ["Ghost", "Ava Starr"],
+        "identity_note": "Named as Ava Starr / Ghost under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_lewis_pullman",
+      "display_order": 22,
+      "actor_name": "Lewis Pullman",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Bob Reynolds / Sentry",
+        "aliases": ["Sentry", "Bob", "Robert Reynolds"],
+        "identity_note": "Named as Bob Reynolds / Sentry under The New Avengers (Thunderbolts*)."
+      },
+      "team_affiliation": {
+        "team_id": "new_avengers",
+        "team_label": "The New Avengers (Thunderbolts*)"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_letitia_wright",
+      "display_order": 23,
+      "actor_name": "Letitia Wright",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Shuri / Black Panther",
+        "aliases": ["Black Panther", "Shuri"],
+        "identity_note": "Named as Shuri / Black Panther representing Wakanda."
+      },
+      "team_affiliation": {
+        "team_id": "wakanda",
+        "team_label": "Wakanda"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_winston_duke",
+      "display_order": 24,
+      "actor_name": "Winston Duke",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "M'Baku",
+        "aliases": ["MBaku", "King M'Baku"],
+        "identity_note": "Named as M'Baku representing Wakanda."
+      },
+      "team_affiliation": {
+        "team_id": "wakanda",
+        "team_label": "Wakanda"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_tenoch_huerta_mejia",
+      "display_order": 25,
+      "actor_name": "Tenoch Huerta Mejía",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Namor",
+        "aliases": ["Tenoch Huerta Mejia", "K'uk'ulkan", "Sub-Mariner"],
+        "identity_note": "Named as Namor representing Talokan."
+      },
+      "team_affiliation": {
+        "team_id": "talokan",
+        "team_label": "Talokan"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_mabel_cadena",
+      "display_order": 26,
+      "actor_name": "Mabel Cadena",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Namora",
+        "aliases": ["Namora"],
+        "identity_note": "Named as Namora representing Talokan."
+      },
+      "team_affiliation": {
+        "team_id": "talokan",
+        "team_label": "Talokan"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_alex_livinalli",
+      "display_order": 27,
+      "actor_name": "Alex Livinalli",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-08",
+        "evidence_note": "Listed directly on Marvel.com's official 8 Dec 2026 cast list (omitted from the earlier 2 Dec 2026 Disney+ Explore page)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Attuma",
+        "aliases": ["Attuma"],
+        "identity_note": "Named as Attuma on Marvel.com (8 Dec 2026)."
+      },
+      "team_affiliation": {
+        "team_id": "talokan",
+        "team_label": "Talokan"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_tom_hiddleston",
+      "display_order": 28,
+      "actor_name": "Tom Hiddleston",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Loki",
+        "aliases": ["Loki Laufeyson", "God of Stories"],
+        "identity_note": "Named as Loki following Loki Season 2's multiverse timeline guardianship."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU (Multiverse / TVA)",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_simu_liu",
+      "display_order": 29,
+      "actor_name": "Simu Liu",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Shang-Chi",
+        "aliases": ["Shaun", "Xu Shang-Chi"],
+        "identity_note": "Named as Shang-Chi among returning MCU allies."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_hayley_atwell",
+      "display_order": 30,
+      "actor_name": "Hayley Atwell",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Peggy Carter",
+        "aliases": ["Agent Carter", "Margaret Carter"],
+        "identity_note": "Named as Peggy Carter among returning MCU allies."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_danny_ramirez",
+      "display_order": 31,
+      "actor_name": "Danny Ramirez",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Joaquin Torres / Falcon",
+        "aliases": ["Falcon", "Joaquin Torres"],
+        "identity_note": "Named as Joaquin Torres / Falcon among returning MCU allies."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_kathryn_newton",
+      "display_order": 32,
+      "actor_name": "Kathryn Newton",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-02",
+        "evidence_note": "Listed directly on both Marvel.com (8 Dec 2026) and Disney+ Explore Cast & Characters (2 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Cassie Lang",
+        "aliases": ["Stature", "Stinger", "Cassandra Lang"],
+        "identity_note": "Named as Cassie Lang among returning MCU allies."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Avengers: Doomsday Cast & Characters",
+          "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters",
+          "published_date": "2026-12-02",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_hailee_steinfeld",
+      "display_order": 33,
+      "actor_name": "Hailee Steinfeld",
+      "actor_confirmation": {
+        "status": "official_primary",
+        "confirmed_date": "2026-12-08",
+        "evidence_note": "Listed directly on Marvel.com's official 8 Dec 2026 cast list (omitted from the earlier 2 Dec 2026 Disney+ Explore page)."
+      },
+      "character_identity": {
+        "status": "named_official",
+        "character_name": "Kate Bishop",
+        "aliases": ["Hawkeye", "Kate Bishop"],
+        "identity_note": "Named as Kate Bishop on Marvel.com (8 Dec 2026)."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "Marvel.com — Everything to Know About 'Avengers: Doomsday'",
+          "url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+          "published_date": "2026-12-08",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["actor_confirmation", "character_identity", "team_affiliation", "franchise_context"]
+        }
+      ]
+    },
+    {
+      "record_id": "cast_iman_vellani",
+      "display_order": 34,
+      "actor_name": "Iman Vellani",
+      "actor_confirmation": {
+        "status": "official_spokesperson_confirmed",
+        "confirmed_date": "2026-12-10",
+        "evidence_note": "Revealed via director's chair at the end of the Countdown to Avengers: Doomsday Official Podcast finale (10 Dec 2026) and confirmed by a Disney spokesperson to CBC News (11 Dec 2026)."
+      },
+      "character_identity": {
+        "status": "role_extent_unannounced",
+        "character_name": "Kamala Khan / Ms. Marvel",
+        "aliases": ["Ms. Marvel", "Kamala Khan"],
+        "identity_note": "Established MCU role; while a Disney spokesperson confirmed her appearance in Avengers: Doomsday, CBC News notes the extent of her role remains unannounced and she has not appeared in trailers."
+      },
+      "team_affiliation": {
+        "team_id": "other_returning_allies",
+        "team_label": "Other Returning Allies"
+      },
+      "universe_classification": {
+        "franchise_association": "mcu",
+        "franchise_label": "MCU",
+        "numbered_earth_designation": null,
+        "numbered_earth_source": null
+      },
+      "sources": [
+        {
+          "label": "CBC News — Disney Spokesperson Confirmation of Iman Vellani Chair Reveal",
+          "url": "https://www.cbc.ca/news/entertainment/iman-vellani-avengers-doomsday-9.7456463",
+          "published_date": "2026-12-11",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_spokesperson_via_news",
+          "supports": ["actor_confirmation", "role_extent_unannounced", "franchise_context"]
+        },
+        {
+          "label": "Disney+ Explore — Countdown to Avengers: Doomsday Official Podcast & Collection",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary",
+          "supports": ["franchise_context"]
+        }
+      ]
+    }
+  ],
+  "unresolved_items": [
+    {
+      "item_id": "unresolved_secondary_counts_37_38",
+      "label": "Secondary-outlet cast counts above 34 (e.g., 37-38 actors)",
+      "classification": "unresolved_secondary_count",
+      "evidence_status": "Reported by secondary entertainment outlets (such as The Direct), but not corroborated on accessible first-party Marvel.com (8 Dec 2026) or Disney+ Explore (2 Dec 2026) cast lists checked on 15 Dec 2026.",
+      "editorial_rule": "Excluded from confirmed_cast until each additional actor's primary official confirmation is verified.",
+      "source_note": "Checked against Marvel.com (2026-12-08) and Disney+ Explore (2026-12-02) on 2026-12-15."
+    },
+    {
+      "item_id": "unresolved_latverian_haazareth_witches",
+      "label": "Latverian / Haazareth Witches group listing",
+      "classification": "unresolved_secondary_inaccessible",
+      "evidence_status": "Previously cited from a Los Angeles Times guide (14 Dec 2026) as an unnamed group under Team Doom; the LA Times URL was behind a paywall/access restriction during the 15 Dec 2026 verification pass.",
+      "editorial_rule": "Kept outside confirmed_cast as unresolved_secondary_inaccessible; no actor names, character identities, or universe origins are inferred.",
+      "source_note": "Los Angeles Times (published 2026-12-14; paywalled on 2026-12-15 re-check)."
+    },
+    {
+      "item_id": "excluded_unconfirmed_cameo_rumours",
+      "label": "Rumoured cameos and speculative returning-hero lists",
+      "classification": "excluded_unverified_rumour",
+      "evidence_status": "Unconfirmed by Marvel Studios or Disney.",
+      "editorial_rule": "Strictly excluded from confirmed_cast so unverified rumours never mix with confirmed records.",
+      "source_note": "No official Marvel.com or Disney+ confirmation as of 2026-12-15."
+    },
+    {
+      "item_id": "excluded_tony_stark_doom_theories",
+      "label": "Tony Stark / Doctor Doom connection theories",
+      "classification": "excluded_debunked_speculation",
+      "evidence_status": "Official Disney+ US Avengers: Doomsday guide (1 Dec 2026) explicitly states: 'There's no confirmed connection between Tony Stark and Doctor Doom, so theories linking Doom to Iron Man are purely speculation.'",
+      "editorial_rule": "Excluded from canon universe/character descriptions; documented solely as officially flagged speculation.",
+      "source_note": "https://www.disneyplus.com/explore/articles/avengers-doomsday (published 2026-12-01, accessed 2026-12-15)."
+    }
+  ]
+}
