@@ -54,6 +54,13 @@ AVENGERS_RUN_LIVE_GEMINI_TESTS=1 PYTHONPATH=src pytest -v --tb=short
 
 See [docs/EVALUATION-BASELINE.md](docs/EVALUATION-BASELINE.md) for measured `N=1`, `N=5` multi-workspace, and live 4-agent Gemini API baseline results and limitations.
 
+## Phase 10 editorial assets
+
+- **Asset A:** Avengers Doomsday Watch Order Checklist. Application route: `/guides/avengers-doomsday-watch-order`. Dataset: [doomsday-watch-order.v1.json](src/avengers/web/data/doomsday-watch-order.v1.json).
+- **Asset B:** Avengers Doomsday Cast and Universe Matrix. Application route: `/guides/avengers-doomsday-cast-matrix`. Dataset: [doomsday-cast-matrix.v1.json](src/avengers/web/data/doomsday-cast-matrix.v1.json).
+- **Implementation record:** [Phase 10 Assets Implementation Record](docs/reports/PHASE10-ASSETS-IMPLEMENTATION-PLAN.md).
+- **Publication status:** Implemented and merged, but not deployed or publicly published. Pakistan release information remains unverified.
+
 ## Start here
 
 1. [Project Constitution](docs/PROJECT-CONSTITUTION.md)
