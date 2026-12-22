@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "doomsday-watch-order",
+  "title": "What to Watch Before Avengers: Doomsday: Essential Guide & Interactive Checklist",
+  "subtitle": "You do not need to watch every Marvel movie before Avengers: Doomsday. Choose a route that fits your schedule with verified runtimes, territory release dates, and spoiler-light summaries.",
+  "last_reviewed": "2026-12-15",
+  "editorial_status": "Internal review build — not published or deployed publicly.",
+  "storage_policy": "in_memory_only",
+  "default_session_minutes": 120,
+  "regions": [
+    {
+      "id": "us",
+      "label": "United States",
+      "theatrical_release": "18 December 2026",
+      "release_verified": true,
+      "streaming_status": "Disney+ streaming date not yet announced.",
+      "note": "Exclusive theatrical release in US cinemas.",
+      "source_url": "https://www.disneyplus.com/explore/articles/avengers-doomsday",
+      "source_label": "Disney+ Explore (US), revised 1 Dec 2026"
+    },
+    {
+      "id": "uk",
+      "label": "United Kingdom",
+      "theatrical_release": "16 December 2026",
+      "release_verified": true,
+      "streaming_status": "Disney+ streaming date not yet announced.",
+      "note": "Opens in UK cinemas two days before the US release.",
+      "source_url": "https://www.disneyplus.com/en-gb/explore/articles/avengers-doomsday",
+      "source_label": "Disney+ Explore (UK), revised 4 Dec 2026"
+    },
+    {
+      "id": "nz",
+      "label": "New Zealand",
+      "theatrical_release": "17 December 2026",
+      "release_verified": true,
+      "streaming_status": "Disney+ streaming date not yet announced.",
+      "note": "Opens in New Zealand cinemas one day before the US release.",
+      "source_url": "https://www.disneyplus.com/en-nz/explore/articles/avengers-doomsday",
+      "source_label": "Disney+ Explore (NZ), published 5 Oct 2026"
+    },
+    {
+      "id": "pk",
+      "label": "Pakistan (Unverified)",
+      "theatrical_release": "Unverified",
+      "release_verified": false,
+      "streaming_status": "Streaming availability varies by regional licensing.",
+      "note": "No authoritative Pakistani distributor or cinema release date has been verified as of 15 December 2026. Check local cinema listings before planning.",
+      "source_url": null,
+      "source_label": "Unresolved — do not infer from US or UK dates"
+    },
+    {
+      "id": "other",
+      "label": "Other Territory",
+      "theatrical_release": "Varies by territory",
+      "release_verified": false,
+      "streaming_status": "Streaming catalog availability varies by country.",
+      "note": "Theatrical dates differ across international markets. Confirm the opening date with your local cinema.",
+      "source_url": "https://www.marvel.com/articles/movies/avengers-doomsday-everything-to-know",
+      "source_label": "Marvel.com, published 8 Dec 2026"
+    }
+  ],
+  "routes": [
+    {
+      "id": "essential",
+      "label": "Essential Route",
+      "tagline": "Shortest story-led preparation (4 items)",
+      "description": "Prioritizes Avengers: Endgame and Loki Seasons 1–2 (attributed to co-director Joe Russo in secondary reporting), plus Avengers: Infinity War as Endgame's direct first half."
+    },
+    {
+      "id": "multiverse_teams",
+      "label": "Multiverse & Teams",
+      "tagline": "Optional team & multiverse context (7 items)",
+      "description": "Adds key films introducing returning factions (Fantastic Four, Thunderbolts/New Avengers, Wakanda/Talokan, Fox-era mutants) and MCU multiverse rules. None are described by Disney as mandatory."
+    },
+    {
+      "id": "disney_countdown",
+      "label": "Disney+ Countdown",
+      "tagline": "Official curated 15-title collection (16 checklist entries incl. Loki S1 & S2)",
+      "description": "Matches Disney+'s official Countdown to Doomsday collection (revised 25 Nov 2026), splitting Loki into Seasons 1 and 2 for cleaner tracking."
+    }
+  ],
+  "time_budgets": [
+    {
+      "id": "custom",
+      "label": "Custom",
+      "max_minutes": null,
+      "recommended_route": null,
+      "recommended_title_ids": [],
+      "description": "Browse the full selected route and check off titles at your own pace."
+    },
+    {
+      "id": "one_evening",
+      "label": "One Evening",
+      "max_minutes": 200,
+      "recommended_route": "essential",
+      "recommended_title_ids": ["mcu_avengers_endgame_2019"],
+      "description": "Single highest-leverage catch-up film (Avengers: Endgame, 181 min standard cut) — not a full franchise recap."
+    },
+    {
+      "id": "one_day",
+      "label": "One Day",
+      "max_minutes": 780,
+      "recommended_route": "essential",
+      "recommended_title_ids": [
+        "mcu_avengers_endgame_2019",
+        "mcu_loki_s1_2021",
+        "mcu_loki_s2_2023"
+      ],
+      "description": "Avengers: Endgame plus Loki Seasons 1 and 2 — matches reported director guidance attributed to Joe Russo."
+    },
+    {
+      "id": "weekend",
+      "label": "Weekend",
+      "max_minutes": 1200,
+      "recommended_route": "essential",
+      "recommended_title_ids": [
+        "mcu_avengers_infinity_war_2018",
+        "mcu_avengers_endgame_2019",
+        "mcu_loki_s1_2021",
+        "mcu_loki_s2_2023",
+        "mcu_fantastic_four_first_steps_2025",
+        "mcu_thunderbolts_2025"
+      ],
+      "description": "Full Essential Route plus The Fantastic Four: First Steps (114–115 min) and Thunderbolts* (126–127 min) for returning-team context."
+    }
+  ],
+  "items": [
+    {
+      "title_id": "mcu_avengers_infinity_war_2018",
+      "title": "Avengers: Infinity War",
+      "release_year": 2018,
+      "media_type": "film",
+      "routes": ["essential", "disney_countdown"],
+      "tier_label": "Essential Lead-In",
+      "runtime_status": "verified",
+      "runtime_minutes": 149,
+      "runtime_min_minutes": 149,
+      "runtime_max_minutes": 149,
+      "runtime_note": "Standard theatrical runtime (2h 29m).",
+      "spoiler_light_summary": "The direct narrative first half to Avengers: Endgame; strongly recommended if you have not seen it.",
+      "spoiler_context": "Thanos collects all six Infinity Stones and erases half of all life, fracturing the Avengers and directly launching the time-heist premise of Endgame.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_avengers_endgame_2019",
+      "title": "Avengers: Endgame",
+      "release_year": 2019,
+      "media_type": "film",
+      "routes": ["essential", "disney_countdown"],
+      "tier_label": "Core Prerequisite (Reported)",
+      "runtime_status": "verified",
+      "runtime_minutes": 181,
+      "runtime_min_minutes": 181,
+      "runtime_max_minutes": 181,
+      "runtime_note": "Standard theatrical runtime (3h 01m). Note: Avengers: Endgame Encore streams on Disney+ with brief bonus footage; exact Encore runtime is not hardcoded here.",
+      "spoiler_light_summary": "Concludes the Infinity Saga and establishes the timeline branches that launch Loki and Steve Rogers' status quo.",
+      "spoiler_context": "The Avengers' time heist creates a branched 2012 timeline where Loki escapes with the Tesseract, and Steve Rogers travels back in time to live with Peggy Carter. Secondary reporting (GamesRadar+, 11 Dec 2026) notes Endgame Encore adds Doomsday teaser footage.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        },
+        {
+          "label": "GamesRadar+ Watch Guide",
+          "url": "https://www.gamesradar.com/entertainment/marvel-movies/what-to-watch-before-avengers-doomsday/",
+          "published_date": "2026-12-11",
+          "accessed_date": "2026-12-15",
+          "source_tier": "secondary_reporting"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_loki_s1_2021",
+      "title": "Loki — Season 1",
+      "release_year": 2021,
+      "media_type": "series",
+      "episode_count": 6,
+      "routes": ["essential", "disney_countdown"],
+      "tier_label": "Core Prerequisite (Reported)",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "6 episodes (~41–56 min each including credits). Exact Disney+ total is unresolved and excluded from verified minute sums.",
+      "spoiler_light_summary": "Introduces the Time Variance Authority (TVA) and the MCU's multiverse branching rules immediately after Endgame.",
+      "spoiler_context": "The 2012 variant of Loki is captured by the TVA; the season finale fractures the Sacred Timeline, unlocking the multiverse.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_loki_s2_2023",
+      "title": "Loki — Season 2",
+      "release_year": 2023,
+      "media_type": "series",
+      "episode_count": 6,
+      "routes": ["essential", "disney_countdown"],
+      "tier_label": "Core Prerequisite (Reported)",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "6 episodes (~41–54 min each including credits). Exact Disney+ total is unresolved and excluded from verified minute sums.",
+      "spoiler_light_summary": "Completes Loki's TVA and multiverse arc, establishing Tom Hiddleston's status heading into Avengers: Doomsday.",
+      "spoiler_context": "Loki resolves the TVA's Temporal Loom crisis by holding the branching multiverse timelines together himself.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_doctor_strange_mom_2022",
+      "title": "Doctor Strange in the Multiverse of Madness",
+      "release_year": 2022,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "Optional Multiverse Context",
+      "runtime_status": "verified",
+      "runtime_minutes": 126,
+      "runtime_min_minutes": 126,
+      "runtime_max_minutes": 126,
+      "runtime_note": "Standard theatrical runtime (2h 06m).",
+      "spoiler_light_summary": "Expands the MCU's multiverse rules and introduces the concept of colliding realities.",
+      "spoiler_context": "Defines multiversal 'incursions' (collisions between universes that destroy one or both realities), a central premise behind colliding worlds.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_spiderman_nwh_2021",
+      "title": "Spider-Man: No Way Home",
+      "release_year": 2021,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "Optional Multiverse Context",
+      "runtime_status": "verified",
+      "runtime_minutes": 148,
+      "runtime_min_minutes": 148,
+      "runtime_max_minutes": 148,
+      "runtime_note": "Standard theatrical runtime (2h 28m). Regional streaming availability may differ from Disney+ originals.",
+      "spoiler_light_summary": "Demonstrates how characters from separate pre-MCU film continuities cross into the main MCU.",
+      "spoiler_context": "Doctor Strange's fractured spell pulls characters from earlier Spider-Man continuities into the MCU before resetting Peter Parker's identity.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_deadpool_wolverine_2024",
+      "title": "Deadpool & Wolverine",
+      "release_year": 2024,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "Optional Mutant Context",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Official Disney+ listing runtime not directly verified in this pass; excluded from verified minute sums.",
+      "spoiler_light_summary": "Bridges 20th Century Studios' mutant film history with the TVA and introduces Channing Tatum's Gambit.",
+      "spoiler_context": "Establishes the TVA's interaction with mutant timelines and features Channing Tatum's live-action debut as Remy LeBeau / Gambit, who returns in Doomsday.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_fantastic_four_first_steps_2025",
+      "title": "The Fantastic Four: First Steps",
+      "release_year": 2025,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "High-Value Team Context",
+      "runtime_status": "range",
+      "runtime_minutes": null,
+      "runtime_min_minutes": 114,
+      "runtime_max_minutes": 115,
+      "runtime_note": "Theatrical runtime listed as 114 min (BBFC/Wikipedia) and 115 min on some cinema listings.",
+      "spoiler_light_summary": "Introduces Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm in their 1960s-inspired retro-futuristic world.",
+      "spoiler_context": "Introduces Marvel's First Family — central to Doctor Doom's rivalry — and secondary reporting notes a post-credits Doctor Doom tease.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_thunderbolts_2025",
+      "title": "Thunderbolts*",
+      "release_year": 2025,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "High-Value Team Context",
+      "runtime_status": "range",
+      "runtime_minutes": null,
+      "runtime_min_minutes": 126,
+      "runtime_max_minutes": 127,
+      "runtime_note": "Theatrical runtime reported as 126m 40s (BBFC/theater) and 127 min (Wikipedia).",
+      "spoiler_light_summary": "Assembles the New Avengers lineup: Yelena Belova, Bucky Barnes, Red Guardian, Ghost, U.S. Agent, and Sentry.",
+      "spoiler_context": "Unites the antihero team as the New Avengers and secondary reporting notes a post-credits scene teasing the Fantastic Four's arrival.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_black_panther_wakanda_forever_2022",
+      "title": "Black Panther: Wakanda Forever",
+      "release_year": 2022,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "Optional Team Context",
+      "runtime_status": "range",
+      "runtime_minutes": null,
+      "runtime_min_minutes": 161,
+      "runtime_max_minutes": 162,
+      "runtime_note": "Theatrical runtime listed as 161–162 min (2h 41m–2h 42m).",
+      "spoiler_light_summary": "Establishes Shuri as Black Panther alongside M'Baku, and introduces Namor, Namora, and Attuma of Talokan.",
+      "spoiler_context": "Shuri assumes the Black Panther mantle and forms a tense truce with Talokan's ruler Namor; all five key characters return in Doomsday.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_captain_america_bnw_2025",
+      "title": "Captain America: Brave New World",
+      "release_year": 2025,
+      "media_type": "film",
+      "routes": ["multiverse_teams", "disney_countdown"],
+      "tier_label": "Optional Team Context",
+      "runtime_status": "verified",
+      "runtime_minutes": 118,
+      "runtime_min_minutes": 118,
+      "runtime_max_minutes": 118,
+      "runtime_note": "Standard theatrical runtime (1h 58m).",
+      "spoiler_light_summary": "Follows Sam Wilson stepping into the Captain America role alongside Joaquin Torres as Falcon.",
+      "spoiler_context": "Sam Wilson confronts a global crisis as Captain America and begins rebuilding an Avengers team ahead of Doomsday.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "fox_xmen_2000",
+      "title": "X-Men",
+      "release_year": 2000,
+      "media_type": "film",
+      "routes": ["disney_countdown"],
+      "tier_label": "Countdown Mutant Classic",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Runtime not directly verified against live Disney+ listing; excluded from verified minute sums.",
+      "spoiler_light_summary": "Introduces Patrick Stewart's Professor X, Ian McKellen's Magneto, James Marsden's Cyclops, and Rebecca Romijn's Mystique.",
+      "spoiler_context": "Establishes the ideological rivalry between Charles Xavier and Erik Lehnsherr across the original 2000s X-Men film continuity.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "fox_x2_2003",
+      "title": "X2: X-Men United",
+      "release_year": 2003,
+      "media_type": "film",
+      "routes": ["disney_countdown"],
+      "tier_label": "Countdown Mutant Classic",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Runtime not directly verified against live Disney+ listing; excluded from verified minute sums.",
+      "spoiler_light_summary": "Introduces Alan Cumming's Nightcrawler and reunites the core 2000s X-Men team with Magneto against a common threat.",
+      "spoiler_context": "Showcases the returning mutant ensemble's teamwork, including Nightcrawler's teleportation debut.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_captain_america_tfa_2011",
+      "title": "Captain America: The First Avenger",
+      "release_year": 2011,
+      "media_type": "film",
+      "routes": ["disney_countdown"],
+      "tier_label": "Countdown Origin",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Runtime not directly verified against live Disney+ listing; excluded from verified minute sums.",
+      "spoiler_light_summary": "Origin story for Steve Rogers, Peggy Carter, and Bucky Barnes — all confirmed for Avengers: Doomsday.",
+      "spoiler_context": "Introduces the Tesseract and establishes Steve Rogers' bond with Peggy Carter and Bucky Barnes.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_the_avengers_2012",
+      "title": "The Avengers",
+      "release_year": 2012,
+      "media_type": "film",
+      "routes": ["disney_countdown"],
+      "tier_label": "Countdown Milestone",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Runtime not directly verified against live Disney+ listing; excluded from verified minute sums.",
+      "spoiler_light_summary": "The original Avengers assembly against Loki in the Battle of New York.",
+      "spoiler_context": "Sets up the 2012 New York timeline revisited in Endgame and Loki.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    },
+    {
+      "title_id": "mcu_shang_chi_2021",
+      "title": "Shang-Chi and the Legend of the Ten Rings",
+      "release_year": 2021,
+      "media_type": "film",
+      "routes": ["disney_countdown"],
+      "tier_label": "Countdown Hero Debut",
+      "runtime_status": "unresolved",
+      "runtime_minutes": null,
+      "runtime_min_minutes": null,
+      "runtime_max_minutes": null,
+      "runtime_note": "Runtime not directly verified against live Disney+ listing; excluded from verified minute sums.",
+      "spoiler_light_summary": "Introduces Simu Liu's Shang-Chi and the mysterious Ten Rings ahead of his first Avengers appearance.",
+      "spoiler_context": "The mid-credits scene reveals the Ten Rings are transmitting an unknown beacon, leaving an open thread entering Doomsday.",
+      "sources": [
+        {
+          "label": "Disney+ Countdown to Doomsday",
+          "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
+          "published_date": "2026-11-25",
+          "accessed_date": "2026-12-15",
+          "source_tier": "official_primary"
+        }
+      ]
+    }
+  ]
+}
