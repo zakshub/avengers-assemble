@@ -84,3 +84,15 @@
 | `TD-02` | Paid Gemini tier / multi-provider comparison (GPT / Claude / OpenRouter) | Google Gemini Free Tier (`$0.00`) is live-verified in M6 (`#35`); non-Gemini providers remain hard-blocked and paid Gemini models remain disabled until explicit owner authorization | Owner approval gate |
 | `TD-03` | Deferred roles (`operations_manager`, dedicated `seo_strategist`, `editorial_strategist`, `analytics_agent`) | Constitution & `#2` forbid implementing all 8 roles before validating 4-role core loop | Phase 8 |
 | `TD-04` | Web UI view grouping (`Roadmap` by `Phase`) and sorting (`Backlog` by `Priority`) on Project `#4` | GitHub Projects V2 GraphQL API `ProjectV2ViewConfigurationInput` only accepts `visibleFieldIds` | Owner 1-min Web UI click |
+
+
+### 2026-12-22 — Session 5: Phase 10 Avengers Doomsday Editorial Assets
+
+- **Completed & Merged:**
+  1. **Asset A — Watch Order Checklist:** Implemented at `/guides/avengers-doomsday-watch-order`, with three viewing routes, 16 canonical entries, in-memory checklist states, viewing-time presets, territory release selector, spoiler disclosures and no-JavaScript fallback. Merged through PR #43 at `41c9092`; closes Issue #41.
+  2. **Asset B — Cast and Universe Matrix:** Implemented at `/guides/avengers-doomsday-cast-matrix`, with 34 compiled records, separated confirmation and identity fields, independent filters, source drawers, responsive table/cards and no-JavaScript fallback. Merged through PR #44 at `afeecdb`; closes Issue #42.
+  3. **Integrated routing:** PR #44 was updated against the PR #43 merge. Conflicts in `src/avengers/api/server.py` and `src/avengers/content/__init__.py` were resolved while preserving both routes. A dual-route coexistence test was added.
+- **Integrated Verification on the combined implementation branch:** Python compilation passed; Ruff format and lint passed; Mypy strict passed across 43 source files; secret-pattern hygiene passed; pytest reported **44 passed, 2 skipped** (46 total). Playwright QA covered both routes and the home route at 1280px and 393px, plus no-JavaScript fallback. GitHub Actions CI passed on updated PR #44 before merge.
+- **Privacy & Cost:** No localStorage, sessionStorage, cookies, analytics, account system or paid API calls were introduced. Actual paid API expenditure for this implementation was **$0.00**.
+- **Publication Status:** Not deployed and not publicly published. Phase 10 implementation completion does not authorize production deployment or external publishing.
+- **Outstanding Owner Actions:** Issue #1 constitution and scope sign-off remains an owner decision. Issue #11 Projects V2 view configuration remains an owner action. Pakistan release date remains unverified. Unresolved runtimes and unconfirmed numbered Earth designations remain explicitly unresolved.
