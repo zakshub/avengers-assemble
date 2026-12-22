@@ -206,3 +206,38 @@ def test_cast_matrix_http_route_csp_static_fallback_and_zero_storage(tmp_path: P
         server.shutdown()
         server.server_close()
         platform.close()
+
+
+def test_both_phase10_routes_and_control_center_coexist_cleanly(tmp_path: Path) -> None:
+    platform = AvengersPlatform(db_path=tmp_path / "dual_routes.sqlite3")
+    server = create_control_plane_server(platform, host="127.0.0.1", port=0)
+    port = int(server.server_address[1])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    try:
+        base_url = f"http://127.0.0.1:{port}"
+        routes_and_markers = [
+            (
+                "/guides/avengers-doomsday-watch-order",
+                "What to Watch Before Avengers: Doomsday",
+            ),
+            ("/assets/editorial-watch-order.css", "--crimson"),
+            ("/assets/watch-order.js", "doomsday-watch-order.v1.json"),
+            ("/assets/data/doomsday-watch-order.v1.json", "doomsday-watch-order"),
+            ("/guides/avengers-doomsday-cast-matrix", "Source-by-Source Cast Count Audit"),
+            ("/assets/editorial-cast-matrix.css", "cast-table"),
+            ("/assets/cast-matrix.js", "castSearchInput"),
+            ("/assets/data/doomsday-cast-matrix.v1.json", "doomsday-cast-matrix"),
+            ("/", "Avengers Assemble"),
+            ("/health", "audit_chain_valid"),
+        ]
+        for route, marker in routes_and_markers:
+            with urllib.request.urlopen(f"{base_url}{route}", timeout=5) as resp:
+                assert resp.status == 200, f"Route {route} returned {resp.status}"
+                body = resp.read().decode("utf-8")
+                assert marker in body, f"Expected {marker!r} in {route}"
+    finally:
+        server.shutdown()
+        server.server_close()
+        platform.close()

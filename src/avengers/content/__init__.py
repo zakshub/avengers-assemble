@@ -1,1 +1,1 @@
-"""Editorial content modules for governed Marvel SEO assets."""
+"""Editorial content asset validators and progressive-enhancement renderers."""
