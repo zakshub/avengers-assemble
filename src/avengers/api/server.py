@@ -37,6 +37,15 @@ _STATIC_ASSETS: dict[str, tuple[str, str]] = {
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/app.css": ("app.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/assets/editorial-cast-matrix.css": (
+        "editorial-cast-matrix.css",
+        "text/css; charset=utf-8",
+    ),
+    "/assets/cast-matrix.js": ("cast-matrix.js", "application/javascript; charset=utf-8"),
+    "/assets/data/doomsday-cast-matrix.v1.json": (
+        "data/doomsday-cast-matrix.v1.json",
+        "application/json; charset=utf-8",
+    ),
 }
 _CSP_HEADER = (
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
@@ -177,6 +186,21 @@ def create_control_plane_server(
             if path in _STATIC_ASSETS:
                 fname, ctype = _STATIC_ASSETS[path]
                 self._send_static(fname, ctype)
+                return
+
+            if path == "/guides/avengers-doomsday-cast-matrix":
+                from avengers.content.cast_matrix import (
+                    load_cast_matrix_dataset,
+                    render_cast_matrix_html,
+                )
+
+                raw = render_cast_matrix_html(load_cast_matrix_dataset()).encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw)))
+                self._send_security_headers()
+                self.end_headers()
+                self.wfile.write(raw)
                 return
 
             if path == "/health":

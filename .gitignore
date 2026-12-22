@@ -18,5 +18,5 @@ build/
 *.db
 *.db-wal
 *.db-shm
-data/
-tmp/
+/data/
+/tmp/

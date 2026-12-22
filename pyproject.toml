@@ -24,7 +24,7 @@ avengers = "avengers.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-avengers = ["web/*.html", "web/*.css", "web/*.js"]
+avengers = ["web/*.html", "web/*.css", "web/*.js", "web/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
