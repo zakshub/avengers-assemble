@@ -1,142 +1,120 @@
-# Phase 10 Implementation Plan: Asset A (Watch Order) & Asset B (Cast & Universe Matrix)
+# Phase 10 Implementation Record: Avengers Doomsday Editorial Assets
 
-> **Status:** `Specified` (Implementation Plan Only — Not Built, Not Approved, Not Published, Not Deployed).
-> **Branch:** `feat/phase10-marvel-content-drafts` | **Issue:** `#39` | **Draft PR:** `#40`
-> **Governance Gate:** No production UI build, public deployment, external publishing, or paid API spend until Human Owner reviews and approves PR `#40` and open governance items (`#1`, `#11`).
-
----
-
-## 1. Architectural Principles
-
-1. **Zero external runtime dependencies / `$0.00` operational cost:** Both interactive assets will be built as static, progressive-enhancement HTML + CSS + vanilla JS backed by versioned, schema-validated JSON datasets (reusing the CSP-strict, zero-framework patterns established in `src/avengers/web/`).
-2. **Strict data-provenance separation:** Editorial copy, structured entity records, and source citations live in validated JSON data files so fact-checks and source updates never require editing UI logic.
-3. **Fail-closed honesty in UI:**
-   - Unresolved runtimes are **never** coerced to `0`; they are excluded from arithmetic totals and displayed with an explicit count (`excluding N titles with unverified runtime`).
-   - Territory release dates are always labeled by region; unverified territories (including Pakistan) display *"Unverified — check local cinema listing"*.
-   - Numbered Earth designations (`numbered_earth_designation`) default to `null` and render only when backed by an explicit official citation.
-4. **Mobile-first ergonomics:** Single-column stacked cards below `768px`, minimum `44px × 44px` touch targets, sticky compact status bar, zero horizontal page overflow, and full static HTML fallback when JavaScript is disabled.
+> **Status:** Implemented and tested in the repository. Merged to `main` through PRs #43 and #44. Not deployed or publicly published.
+> **Feature merge commits:** Asset A `41c9092`; Asset B `afeecdb`.
+> **Scope:** Two evidence-backed editorial tools for the Avengers Doomsday content experience.
 
 ---
 
-## 2. Asset A: Avengers: Doomsday Watch Order (Interactive Checklist)
+## 1. Delivery summary
 
-### 2.1 User Experience & Controls
-- **Route selector:** `Essential (4 items)` | `Multiverse & Teams (7 optional items)` | `Disney+ Countdown (15 curated items)`.
-- **Tri-state item control:** `to_watch` (default) | `watched` | `skipped` — keyed by canonical `title_id` so switching routes never wipes user progress on shared titles.
-- **Time-budget quick presets:** `One Evening` (`<= 200 min`) | `One Day` | `Weekend` | `Custom`.
-- **Spoiler-conscious disclosure:** Spoiler-light by default; each title's *"Why it matters for Doomsday"* and post-credits notes sit inside an accessible `<details>` disclosure toggle.
-- **Region selector:** `US (18 Dec 2026)` | `UK (16 Dec 2026)` | `New Zealand (17 Dec 2026)` | `Pakistan (Unverified — Check Local Cinema)` | `Other`.
-- **Dynamic summary bar:** Selected count, watched count, verified remaining viewing time (`hr min`), unresolved-runtime exclusion notice, estimated sessions (`ceil(remaining_minutes / session_length_minutes)`), and personal completion percentage (explicitly labeled *"Personal checklist progress"*, never a readiness score).
+Phase 10 delivered two interactive, progressive-enhancement editorial assets:
 
-### 2.2 Separated Data Model (`WatchOrderItem`)
+1. **Asset A:** Avengers Doomsday Watch Order Checklist at `/guides/avengers-doomsday-watch-order`.
+2. **Asset B:** Avengers Doomsday Cast and Universe Matrix at `/guides/avengers-doomsday-cast-matrix`.
 
-```json
-{
-  "title_id": "mcu_avengers_endgame_2019",
-  "title": "Avengers: Endgame",
-  "release_year": 2019,
-  "media_type": "film",
-  "routes": ["essential", "disney_countdown"],
-  "route_priority": "essential",
-  "runtime_minutes": 181,
-  "runtime_min_minutes": 181,
-  "runtime_max_minutes": 181,
-  "runtime_status": "verified",
-  "alternate_cut_note": "Avengers: Endgame Encore is streaming on Disney+ with brief bonus footage; exact Encore runtime unverified.",
-  "spoiler_light_summary": "Concludes the Infinity Saga and launches Loki's branched timeline.",
-  "spoiler_context": "Hidden behind explicit reveal toggle.",
-  "sources": [
-    {
-      "label": "Disney+ Countdown to Doomsday",
-      "url": "https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday",
-      "published_date": "2026-11-25",
-      "accessed_date": "2026-12-15",
-      "source_tier": "official_primary"
-    }
-  ]
-}
-```
+Both features are implemented in the existing Python application and use versioned JSON data, server-rendered HTML, CSS and vanilla JavaScript. They do not require a new runtime framework or a paid API call.
 
-### 2.3 Privacy & Storage Gate
-- Default mode: stateless in-memory session state.
-- Optional `localStorage` persistence (`avengers_doomsday_watchlist_v1`) enabled **only** if owner checks the privacy approval box on PR `#40`. Zero cookies, zero analytics beacons, zero account sign-in.
+The assets were merged separately. PR #43 was merged first. PR #44 was then updated against the new main branch to resolve overlapping route registration changes. The integrated branch preserved both routes and added a dual-route coexistence test before PR #44 was merged.
 
----
+## 2. Asset A: Watch Order Checklist
 
-## 3. Asset B: Avengers: Doomsday Cast & Universe Matrix
+**Route:** `/guides/avengers-doomsday-watch-order`
 
-### 3.1 User Experience & Controls
-- **Live search:** Matches `actor_name`, `character_name`, `aliases`, and `team_affiliation`.
-- **Independent facet filters:**
-  - `Team Affiliation` (`The Avengers`, `The Fantastic Four`, `The X-Men`, `The New Avengers`, `Wakanda`, `Talokan`, `Central Antagonist`, `Other Returning Allies`)
-  - `Franchise Association` (`MCU`, `Fantastic Four film continuity`, `2000s X-Men film continuity`, `Cross-franchise / Unconfirmed`)
-  - `Confirmation Status` (`official_primary`, `official_spokesperson_confirmed`, `secondary_reported` — rumours excluded from default dataset)
-  - `Character Identity` toggle (`Named official` | `Role extent unannounced` | `Show unresolved/unnamed groups separately`)
-- **Source attribution drawer:** Clicking any row opens an inline accessible drawer showing exact source URL(s), publication date, access date (`2026-12-15`), and the specific claim supported (actor inclusion vs. role name vs. franchise context).
-- **Mobile layout:** Responsive card list on `< 768px` (Actor + Character header, compact team/franchise/confirmation badges, expandable source drawer); structured filterable table on `>= 768px`.
+### Delivered behaviour
 
-### 3.2 Separated Data Model (`CastMatrixRecord`)
+- Three viewing routes: Essential, Multiverse and Teams, and Official Disney+ Countdown.
+- Sixteen canonical entries across the available routes.
+- Shared in-memory To Watch, Watched and Skip states keyed by canonical title ID.
+- Viewing time presets for One Evening, One Day, Weekend and Custom.
+- Unresolved runtimes remain unknown and are excluded from arithmetic totals rather than treated as zero.
+- Territory selector distinguishes verified release dates from unverified territory information. Pakistan remains explicitly unverified.
+- Spoiler context is disclosed progressively.
+- Static HTML fallback remains available when JavaScript is disabled.
+- No account, cookies, analytics, localStorage or sessionStorage persistence.
 
-Cast confirmation, character identification, and universe classification are **strictly independent fields** — never collapsed into one boolean:
+### Implementation files
 
-```json
-{
-  "record_id": "cast_iman_vellani",
-  "actor_name": "Iman Vellani",
-  "actor_confirmation": {
-    "status": "official_spokesperson_confirmed",
-    "confirmed_date": "2026-12-10",
-    "evidence_note": "Director chair reveal in Countdown Podcast finale (10 Dec 2026); confirmed by Disney spokesperson to CBC News (11 Dec 2026)."
-  },
-  "character_identity": {
-    "status": "role_extent_unannounced",
-    "character_name": "Kamala Khan / Ms. Marvel",
-    "aliases": ["Ms. Marvel"],
-    "identity_note": "Prior MCU role; extent of appearance in Doomsday not yet announced and not shown in trailers."
-  },
-  "team_affiliation": "Other Returning Allies",
-  "universe_classification": {
-    "franchise_association": "mcu",
-    "franchise_label": "MCU",
-    "numbered_earth_designation": null,
-    "numbered_earth_source": null
-  },
-  "sources": [
-    {
-      "label": "CBC News — Disney Spokesperson Confirmation",
-      "url": "https://www.cbc.ca/news/entertainment/iman-vellani-avengers-doomsday-9.7456463",
-      "published_date": "2026-12-11",
-      "accessed_date": "2026-12-15",
-      "supports": ["actor_confirmation", "role_extent_unannounced"]
-    }
-  ]
-}
-```
+- `src/avengers/web/data/doomsday-watch-order.v1.json`
+- `src/avengers/content/watch_order.py`
+- `src/avengers/web/editorial-watch-order.css`
+- `src/avengers/web/watch-order.js`
+- `src/avengers/api/server.py`
+- `tests/test_asset_a_watch_order.py`
 
-### 3.3 Unresolved & Excluded Records Policy
-- Unresolved secondary-only listings (e.g., *Latverian / Haazareth Witches*, secondary cast counts above 34) live in a separate `unresolved_items[]` array and render only when the user explicitly toggles *"View unresolved / secondary-reported items"*.
-- Fan theories (e.g., Tony Stark / Doctor Doom speculation) are never stored in `confirmed_cast[]`.
+## 3. Asset B: Cast and Universe Matrix
 
----
+**Route:** `/guides/avengers-doomsday-cast-matrix`
 
-## 4. Verification & Testing Plan (When Owner Authorizes Implementation)
+### Delivered behaviour
 
-1. **Schema & Data Integrity Tests (`pytest`):**
-   - Assert every `WatchOrderItem` and `CastMatrixRecord` has `>= 1` source with valid `https://` URL, `accessed_date`, and `source_tier`.
-   - Assert `runtime_status == "unresolved"` items are excluded from remaining-time totals (never treated as `0`).
-   - Assert `numbered_earth_designation` is `null` unless `numbered_earth_source` is non-empty.
-   - Assert no rumour or fan theory appears in `confirmed_cast[]`.
-   - Assert Pakistan release date is never hardcoded unless backed by an approved local distributor citation.
-2. **UI & Accessibility Verification:**
-   - Local `127.0.0.1` preview tested on mobile (`393px`) and desktop (`1280px`) viewports (zero console errors, zero CSP violations, `>= 44px` touch targets, static no-JS fallback verified).
-3. **Repository Gates:**
-   - Full `ruff format --check`, `ruff check`, `mypy --strict`, secret-pattern hygiene scan, and complete `pytest` suite.
+- Versioned dataset containing 34 compiled records.
+- Actor confirmation, character identity, team affiliation and universe classification are represented as separate fields.
+- Search across actor, character, aliases and team.
+- Independent filters for team, franchise or continuity, actor confirmation and character identity status.
+- Source drawers show supporting URLs, publication dates, access dates and claim-support notes.
+- Unresolved secondary-reported items are isolated from the confirmed dataset and hidden by default.
+- Numbered Earth designations remain null unless supported by an official source.
+- Responsive desktop table and mobile card presentation.
+- Static HTML fallback remains available when JavaScript is disabled.
+- No account, cookies, analytics or browser persistence.
 
----
+The official studio final cast total was not published in the source review. The dataset records the evidence available at implementation time and does not present a compiled count as an official studio total. Iman Vellani's appearance was reported as spokesperson-confirmed, while the extent of her role remained unannounced.
 
-## 5. Implementation Sequence (Pending Owner Approval)
+### Implementation files
 
-1. **Gate 0 (Now):** Owner reviews and approves PR `#40` editorial drafts and confirms open owner decisions (target English locale, Pakistan release verification requirement, `localStorage` privacy approval, artwork policy, and open governance issues `#1` & `#11`).
-2. **Task A (After approval):** Build Asset A (`WatchOrder` JSON dataset + progressive-enhancement UI + automated schema/calculation tests) in a dedicated PR.
-3. **Task B (After approval):** Build Asset B (`CastMatrix` JSON dataset + filterable UI + source drawer + automated provenance tests) in a dedicated PR.
-4. **Gate 1 (Before any public launch):** Final human review, licensing check, and explicit publishing authorization.
+- `src/avengers/web/data/doomsday-cast-matrix.v1.json`
+- `src/avengers/content/cast_matrix.py`
+- `src/avengers/web/editorial-cast-matrix.css`
+- `src/avengers/web/cast-matrix.js`
+- `src/avengers/api/server.py`
+- `tests/test_asset_b_cast_matrix.py`
+
+## 4. Verification record
+
+The integrated implementation branch was checked after both assets were brought together:
+
+- Python compilation passed.
+- Ruff formatting check and lint passed.
+- Mypy strict type checking passed across 43 source files.
+- Secret-pattern hygiene scan passed.
+- Pytest: 44 passed, 2 skipped, 46 total.
+- The two skipped tests are opt-in live Gemini network tests.
+- Playwright QA covered both asset routes and the home route at desktop width 1280px and mobile width 393px.
+- No-JavaScript fallback was checked.
+- Browser checks reported no horizontal overflow or console/network errors.
+- GitHub Actions CI passed on the updated PR #44 before merge.
+
+The feature implementation was verified before merge. The merge commits preserve the tested implementation. Do not interpret these checks as production deployment verification.
+
+## 5. Governance, privacy and cost
+
+- Actual paid API expenditure for this implementation: **$0.00**.
+- No paid API provider was enabled for asset implementation.
+- No analytics, cookies, account system or persistent user tracking was introduced.
+- No licensed character artwork, film posters or studio logos were added.
+- Public deployment and external publishing were not performed.
+- Pakistan release information remains unverified.
+- Unresolved runtimes remain unverified.
+- Numbered Earth designations are not inferred.
+- No Phase 11 work is included in this delivery.
+
+## 6. Pull requests and issue closure
+
+| Work item | Pull request | Merge commit | Issue |
+|---|---|---|---|
+| Asset A: Watch Order Checklist | [PR #43](https://github.com/zakshub/avengers-assemble/pull/43) | `41c9092` | [#41](https://github.com/zakshub/avengers-assemble/issues/41) |
+| Asset B: Cast and Universe Matrix | [PR #44](https://github.com/zakshub/avengers-assemble/pull/44) | `afeecdb` | [#42](https://github.com/zakshub/avengers-assemble/issues/42) |
+
+Issues #41 and #42 were closed as completed after the implementation and integrated QA work.
+
+## 7. Remaining owner decisions
+
+The following are outside the scope of the two assets and must not be marked complete by this report:
+
+- Issue #1: owner sign-off on the project constitution and scope.
+- Issue #11: remaining GitHub Projects V2 view configuration action, as described in the project execution record.
+- Human review and approval of any public deployment or publishing.
+- Verification of Pakistan's local release information when reliable distributor evidence becomes available.
+
+**Phase 10 asset implementation is complete. Production deployment and public publishing remain unapproved and undone.**
