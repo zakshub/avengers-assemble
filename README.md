@@ -8,8 +8,8 @@ This repository owns the product definition, system architecture, agent contract
 
 ## Current stage
 
-**Stage:** M7 / Phase 9 First Real Business Pilot (Marvel SEO, `#37`) executed live on Google Gemini API Free Tier (`$0.00`) across all 4 MVP agents; compiled report ([`docs/reports/PHASE9-MARVEL-SEO-PILOT-REPORT.md`](docs/reports/PHASE9-MARVEL-SEO-PILOT-REPORT.md)) awaiting human owner review & approval alongside constitution sign-off (`#1`)  
-**Implementation status:** Implemented & Tested locally (offline + live Google Gemini API) and GitHub Actions CI verified (Python 3.12 + SQLite WAL schema v3, zero external runtime deps, exclusive Google Gemini API provider with Free-Tier financial safety, OS subprocess agent sandbox `TB-2`, dual ledgers, bidding/competitions, interactive `127.0.0.1` Control Center Web UI, Phase 9 Marvel SEO Pilot workflow `run-seo-pilot`, 39 automated tests including `AT-01`–`AT-14`, Gemini isolation/error tests, Phase 9 revision-loop pilot test, and 2 live Gemini API tests)  
+**Stage:** Phase 10 Avengers Doomsday editorial assets implemented and merged. Asset A and Asset B are available in the repository at their guide routes; the Phase 9 Marvel SEO pilot report remains awaiting human owner review and approval alongside constitution sign-off (`#1`).  
+**Implementation status:** Phase 10 Asset A and Asset B are merged into `main` through PR #43 (`41c9092`) and PR #44 (`afeecdb`). The combined implementation passed 44 tests with 2 opt-in live Gemini tests skipped, Ruff, strict Mypy, secret hygiene and integrated browser QA. The underlying platform and Phase 9 workflow remain implemented as recorded in the execution log.  
 **Production status:** Not deployed  
 **External providers:** Google Gemini API (`generativelanguage.googleapis.com`) is the **exclusive** live AI provider (OpenAI, Anthropic, OpenRouter, and all other providers are hard-blocked on default platform boot; falls back to nothing silently and fails closed when keys/quota are absent)  
 **Paid API budget:** Zero by default (`$0.00` actual spend verified; Google Cloud Billing NOT activated; paid-only models blocked)
